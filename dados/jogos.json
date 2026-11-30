@@ -5934,8 +5934,8 @@
    "liga": "Serie A",
    "casa": "Atletico MG",
    "fora": "Corinthians SP",
-   "gc": null,
-   "gf": null,
+   "gc": 1,
+   "gf": 1,
    "xgc": 1.42,
    "xgf": 0.92,
    "p1": 0.4817,
@@ -6098,7 +6098,7 @@
    "estadio": "Independencia",
    "cidade": "Belo Horizonte",
    "registradoEm": "2026-11-23T17:04:41.471Z",
-   "atualizadoEm": "2026-11-23T17:04:41.471Z"
+   "atualizadoEm": "2026-11-30T20:30:05.951Z"
   },
   {
    "id": "jmwupoigg",
@@ -6106,8 +6106,8 @@
    "liga": "Serie A",
    "casa": "Sao Paulo SP",
    "fora": "Remo PA",
-   "gc": null,
-   "gf": null,
+   "gc": 3,
+   "gf": 1,
    "xgc": 1.8,
    "xgf": 0.74,
    "p1": 0.6218,
@@ -6270,7 +6270,7 @@
    "estadio": "Morumbi",
    "cidade": "Sao Paulo",
    "registradoEm": "2026-11-24T13:09:24.208Z",
-   "atualizadoEm": "2026-11-24T13:09:24.208Z"
+   "atualizadoEm": "2026-11-30T20:30:16.478Z"
   },
   {
    "id": "jmww24m1e",
@@ -6278,8 +6278,8 @@
    "liga": "Serie A",
    "casa": "Fluminense RJ",
    "fora": "Cruzeiro MG",
-   "gc": null,
-   "gf": null,
+   "gc": 0,
+   "gf": 1,
    "xgc": 1.95,
    "xgf": 1.24,
    "p1": 0.535,
@@ -6442,8 +6442,1728 @@
    "estadio": "Maracana",
    "cidade": "Rio de Janeiro",
    "registradoEm": "2026-11-25T11:45:36.914Z",
-   "atualizadoEm": "2026-11-25T11:45:36.914Z"
+   "atualizadoEm": "2026-11-30T20:30:26.295Z"
+  },
+  {
+   "id": "jmx3q5ni3",
+   "data": "2026-12-02",
+   "liga": "Serie A",
+   "casa": "Atletico PR",
+   "fora": "Sao Paulo SP",
+   "gc": null,
+   "gf": null,
+   "xgc": 1.62,
+   "xgf": 0.91,
+   "p1": 0.5346,
+   "px": 0.2602,
+   "p2": 0.2052,
+   "o25": 0.4625,
+   "bts": 0.4841,
+   "hora": "21:30",
+   "rodada": 38,
+   "ctx": {
+    "tc": {
+     "pos": 5,
+     "pts": 57,
+     "j": 37
+    },
+    "tf": {
+     "pos": 11,
+     "pts": 48,
+     "j": 37
+    },
+    "ref": {
+     "lider": 81,
+     "g4": 63,
+     "g6": 57,
+     "z4": 41,
+     "n": 20
+    },
+    "h2h": [
+     {
+      "d": "2026-07-23",
+      "c": "Sao Paulo SP",
+      "f": "Atletico PR",
+      "gc": 1,
+      "gf": 2
+     },
+     {
+      "d": "2025-08-06",
+      "c": "Atletico PR",
+      "f": "Sao Paulo SP",
+      "gc": 1,
+      "gf": 0
+     },
+     {
+      "d": "2025-07-31",
+      "c": "Sao Paulo SP",
+      "f": "Atletico PR",
+      "gc": 2,
+      "gf": 1
+     },
+     {
+      "d": "2024-11-10",
+      "c": "Sao Paulo SP",
+      "f": "Atletico PR",
+      "gc": 2,
+      "gf": 1
+     },
+     {
+      "d": "2024-07-04",
+      "c": "Atletico PR",
+      "f": "Sao Paulo SP",
+      "gc": 1,
+      "gf": 2
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-11-29",
+      "adv": "Mirassol SP",
+      "m": "f",
+      "gp": 0,
+      "gs": 3,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-22",
+      "adv": "Remo PA",
+      "m": "c",
+      "gp": 4,
+      "gs": 2,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-18",
+      "adv": "Flamengo RJ",
+      "m": "f",
+      "gp": 1,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-04",
+      "adv": "Vasco da Gama RJ",
+      "m": "c",
+      "gp": 1,
+      "gs": 3,
+      "r": "D"
+     },
+     {
+      "d": "2026-10-30",
+      "adv": "Gremio RS",
+      "m": "f",
+      "gp": 0,
+      "gs": 2,
+      "r": "D"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-11-26",
+      "adv": "Remo PA",
+      "m": "c",
+      "gp": 3,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-23",
+      "adv": "Botafogo RJ",
+      "m": "f",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-20",
+      "adv": "Fluminense RJ",
+      "m": "c",
+      "gp": 0,
+      "gs": 1,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-05",
+      "adv": "Corinthians SP",
+      "m": "c",
+      "gp": 0,
+      "gs": 0,
+      "r": "E"
+     },
+     {
+      "d": "2026-10-29",
+      "adv": "Bahia BA",
+      "m": "f",
+      "gp": 2,
+      "gs": 3,
+      "r": "D"
+     }
+    ],
+    "cc": [
+     10,
+     5,
+     3
+    ],
+    "cf": [
+     2,
+     5,
+     11
+    ]
+   },
+   "estadio": "Arena da Baixada",
+   "cidade": "Curitiba",
+   "registradoEm": "2026-11-30T20:32:39.483Z",
+   "atualizadoEm": "2026-11-30T20:32:39.483Z"
+  },
+  {
+   "id": "jmx3q62oy",
+   "data": "2026-12-02",
+   "liga": "Serie A",
+   "casa": "Bahia BA",
+   "fora": "Atletico MG",
+   "gc": null,
+   "gf": null,
+   "xgc": 1.28,
+   "xgf": 0.96,
+   "p1": 0.4326,
+   "px": 0.2965,
+   "p2": 0.271,
+   "o25": 0.3875,
+   "bts": 0.4514,
+   "hora": "21:30",
+   "rodada": 38,
+   "ctx": {
+    "tc": {
+     "pos": 6,
+     "pts": 57,
+     "j": 37
+    },
+    "tf": {
+     "pos": 5,
+     "pts": 57,
+     "j": 37
+    },
+    "ref": {
+     "lider": 81,
+     "g4": 63,
+     "g6": 57,
+     "z4": 41,
+     "n": 20
+    },
+    "h2h": [
+     {
+      "d": "2026-07-21",
+      "c": "Atletico MG",
+      "f": "Bahia BA",
+      "gc": 1,
+      "gf": 1
+     },
+     {
+      "d": "2025-11-05",
+      "c": "Atletico MG",
+      "f": "Bahia BA",
+      "gc": 3,
+      "gf": 0
+     },
+     {
+      "d": "2025-07-13",
+      "c": "Bahia BA",
+      "f": "Atletico MG",
+      "gc": 2,
+      "gf": 1
+     },
+     {
+      "d": "2024-09-15",
+      "c": "Bahia BA",
+      "f": "Atletico MG",
+      "gc": 3,
+      "gf": 0
+     },
+     {
+      "d": "2024-06-02",
+      "c": "Atletico MG",
+      "f": "Bahia BA",
+      "gc": 1,
+      "gf": 1
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-11-29",
+      "adv": "Botafogo RJ",
+      "m": "f",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-21",
+      "adv": "Coritiba PR",
+      "m": "c",
+      "gp": 0,
+      "gs": 1,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-19",
+      "adv": "Gremio RS",
+      "m": "f",
+      "gp": 0,
+      "gs": 0,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-06",
+      "adv": "Cruzeiro MG",
+      "m": "f",
+      "gp": 2,
+      "gs": 3,
+      "r": "D"
+     },
+     {
+      "d": "2026-10-29",
+      "adv": "Sao Paulo SP",
+      "m": "c",
+      "gp": 3,
+      "gs": 2,
+      "r": "V"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-11-29",
+      "adv": "Vasco da Gama RJ",
+      "m": "c",
+      "gp": 0,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-25",
+      "adv": "Corinthians SP",
+      "m": "c",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-21",
+      "adv": "Boca Juniors",
+      "m": "c",
+      "gp": 0,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-14",
+      "adv": "Mirassol SP",
+      "m": "f",
+      "gp": 0,
+      "gs": 0,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-07",
+      "adv": "Gremio RS",
+      "m": "c",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     }
+    ],
+    "cc": [
+     8,
+     6,
+     4
+    ],
+    "cf": [
+     4,
+     4,
+     10
+    ]
+   },
+   "estadio": "Arena Fonte Nova",
+   "cidade": "Salvador",
+   "registradoEm": "2026-11-30T20:32:59.170Z",
+   "atualizadoEm": "2026-11-30T20:32:59.170Z"
+  },
+  {
+   "id": "jmx3q6imr",
+   "data": "2026-12-02",
+   "liga": "Serie A",
+   "casa": "Bragantino SP",
+   "fora": "Fluminense RJ",
+   "gc": null,
+   "gf": null,
+   "xgc": 1.38,
+   "xgf": 1.18,
+   "p1": 0.4095,
+   "px": 0.2774,
+   "p2": 0.313,
+   "o25": 0.4706,
+   "bts": 0.5239,
+   "hora": "21:30",
+   "rodada": 38,
+   "ctx": {
+    "tc": {
+     "pos": 9,
+     "pts": 50,
+     "j": 37
+    },
+    "tf": {
+     "pos": 4,
+     "pts": 63,
+     "j": 37
+    },
+    "ref": {
+     "lider": 81,
+     "g4": 63,
+     "g6": 57,
+     "z4": 41,
+     "n": 20
+    },
+    "h2h": [
+     {
+      "d": "2026-07-18",
+      "c": "Fluminense RJ",
+      "f": "Bragantino SP",
+      "gc": 1,
+      "gf": 1
+     },
+     {
+      "d": "2025-08-23",
+      "c": "Bragantino SP",
+      "f": "Fluminense RJ",
+      "gc": 4,
+      "gf": 2
+     },
+     {
+      "d": "2025-04-06",
+      "c": "Fluminense RJ",
+      "f": "Bragantino SP",
+      "gc": 2,
+      "gf": 1
+     },
+     {
+      "d": "2024-07-28",
+      "c": "Bragantino SP",
+      "f": "Fluminense RJ",
+      "gc": 0,
+      "gf": 1
+     },
+     {
+      "d": "2024-04-14",
+      "c": "Fluminense RJ",
+      "f": "Bragantino SP",
+      "gc": 2,
+      "gf": 2
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-11-29",
+      "adv": "Internacional RS",
+      "m": "f",
+      "gp": 0,
+      "gs": 1,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-22",
+      "adv": "Vasco da Gama RJ",
+      "m": "c",
+      "gp": 1,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-19",
+      "adv": "Vitoria BA",
+      "m": "f",
+      "gp": 1,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-02",
+      "adv": "Santos SP",
+      "m": "c",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-10-28",
+      "adv": "Chapecoense SC",
+      "m": "c",
+      "gp": 3,
+      "gs": 0,
+      "r": "V"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-11-27",
+      "adv": "Cruzeiro MG",
+      "m": "c",
+      "gp": 0,
+      "gs": 1,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-22",
+      "adv": "Mirassol SP",
+      "m": "c",
+      "gp": 1,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-20",
+      "adv": "Sao Paulo SP",
+      "m": "f",
+      "gp": 1,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-06",
+      "adv": "Vitoria BA",
+      "m": "f",
+      "gp": 3,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-10-28",
+      "adv": "Internacional RS",
+      "m": "c",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     }
+    ],
+    "cc": [
+     10,
+     3,
+     5
+    ],
+    "cf": [
+     5,
+     6,
+     7
+    ]
+   },
+   "estadio": "Nabi Abi Chedid",
+   "cidade": "Braganca Paulista",
+   "registradoEm": "2026-11-30T20:33:19.827Z",
+   "atualizadoEm": "2026-11-30T20:33:19.827Z"
+  },
+  {
+   "id": "jmx3q6ykj",
+   "data": "2026-12-02",
+   "liga": "Serie A",
+   "casa": "Cruzeiro MG",
+   "fora": "Internacional RS",
+   "gc": null,
+   "gf": null,
+   "xgc": 1.8,
+   "xgf": 0.93,
+   "p1": 0.5719,
+   "px": 0.2408,
+   "p2": 0.1873,
+   "o25": 0.5136,
+   "bts": 0.5114,
+   "hora": "21:30",
+   "rodada": 38,
+   "ctx": {
+    "tc": {
+     "pos": 3,
+     "pts": 69,
+     "j": 37
+    },
+    "tf": {
+     "pos": 17,
+     "pts": 41,
+     "j": 37
+    },
+    "ref": {
+     "lider": 81,
+     "g4": 63,
+     "g6": 57,
+     "z4": 41,
+     "n": 20
+    },
+    "h2h": [
+     {
+      "d": "2026-07-23",
+      "c": "Internacional RS",
+      "f": "Cruzeiro MG",
+      "gc": 1,
+      "gf": 2
+     },
+     {
+      "d": "2025-08-23",
+      "c": "Cruzeiro MG",
+      "f": "Internacional RS",
+      "gc": 2,
+      "gf": 1
+     },
+     {
+      "d": "2025-04-06",
+      "c": "Internacional RS",
+      "f": "Cruzeiro MG",
+      "gc": 3,
+      "gf": 0
+     },
+     {
+      "d": "2024-08-28",
+      "c": "Cruzeiro MG",
+      "f": "Internacional RS",
+      "gc": 0,
+      "gf": 0
+     },
+     {
+      "d": "2024-08-25",
+      "c": "Internacional RS",
+      "f": "Cruzeiro MG",
+      "gc": 1,
+      "gf": 0
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-11-27",
+      "adv": "Fluminense RJ",
+      "m": "f",
+      "gp": 1,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-22",
+      "adv": "Chapecoense SC",
+      "m": "f",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-18",
+      "adv": "Palmeiras SP",
+      "m": "c",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-06",
+      "adv": "Bahia BA",
+      "m": "c",
+      "gp": 3,
+      "gs": 2,
+      "r": "V"
+     },
+     {
+      "d": "2026-10-29",
+      "adv": "Atletico MG",
+      "m": "f",
+      "gp": 1,
+      "gs": 0,
+      "r": "V"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-11-29",
+      "adv": "Bragantino SP",
+      "m": "c",
+      "gp": 1,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-23",
+      "adv": "Vitoria BA",
+      "m": "c",
+      "gp": 2,
+      "gs": 5,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-19",
+      "adv": "Vasco da Gama RJ",
+      "m": "f",
+      "gp": 1,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-04",
+      "adv": "Coritiba PR",
+      "m": "c",
+      "gp": 1,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-10-28",
+      "adv": "Fluminense RJ",
+      "m": "f",
+      "gp": 1,
+      "gs": 2,
+      "r": "D"
+     }
+    ],
+    "cc": [
+     11,
+     4,
+     3
+    ],
+    "cf": [
+     3,
+     6,
+     9
+    ]
+   },
+   "estadio": "Mineirao",
+   "cidade": "Belo Horizonte",
+   "registradoEm": "2026-11-30T20:33:40.483Z",
+   "atualizadoEm": "2026-11-30T20:33:40.483Z"
+  },
+  {
+   "id": "jmx3q77lo",
+   "data": "2026-12-02",
+   "liga": "Serie A",
+   "casa": "Flamengo RJ",
+   "fora": "Chapecoense SC",
+   "gc": null,
+   "gf": null,
+   "xgc": 3.05,
+   "xgf": 0.49,
+   "p1": 0.8707,
+   "px": 0.0966,
+   "p2": 0.0327,
+   "o25": 0.6864,
+   "bts": 0.3739,
+   "hora": "21:30",
+   "rodada": 38,
+   "ctx": {
+    "tc": {
+     "pos": 1,
+     "pts": 81,
+     "j": 37
+    },
+    "tf": {
+     "pos": 20,
+     "pts": 24,
+     "j": 37
+    },
+    "ref": {
+     "lider": 81,
+     "g4": 63,
+     "g6": 57,
+     "z4": 41,
+     "n": 20
+    },
+    "h2h": [
+     {
+      "d": "2026-07-23",
+      "c": "Chapecoense SC",
+      "f": "Flamengo RJ",
+      "gc": 0,
+      "gf": 4
+     },
+     {
+      "d": "2021-11-08",
+      "c": "Chapecoense SC",
+      "f": "Flamengo RJ",
+      "gc": 2,
+      "gf": 2
+     },
+     {
+      "d": "2021-07-11",
+      "c": "Flamengo RJ",
+      "f": "Chapecoense SC",
+      "gc": 2,
+      "gf": 1
+     },
+     {
+      "d": "2019-10-06",
+      "c": "Chapecoense SC",
+      "f": "Flamengo RJ",
+      "gc": 0,
+      "gf": 1
+     },
+     {
+      "d": "2019-05-12",
+      "c": "Flamengo RJ",
+      "f": "Chapecoense SC",
+      "gc": 2,
+      "gf": 1
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-11-29",
+      "adv": "Coritiba PR",
+      "m": "f",
+      "gp": 2,
+      "gs": 2,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-21",
+      "adv": "Palmeiras SP",
+      "m": "f",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-18",
+      "adv": "Atletico PR",
+      "m": "c",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-04",
+      "adv": "Gremio RS",
+      "m": "c",
+      "gp": 3,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-10-29",
+      "adv": "Vasco da Gama RJ",
+      "m": "f",
+      "gp": 4,
+      "gs": 1,
+      "r": "V"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-11-24",
+      "adv": "Palmeiras SP",
+      "m": "c",
+      "gp": 3,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-22",
+      "adv": "Cruzeiro MG",
+      "m": "c",
+      "gp": 1,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-18",
+      "adv": "Remo PA",
+      "m": "f",
+      "gp": 0,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-14",
+      "adv": "Vasco da Gama RJ",
+      "m": "c",
+      "gp": 0,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-03",
+      "adv": "Mirassol SP",
+      "m": "c",
+      "gp": 1,
+      "gs": 2,
+      "r": "D"
+     }
+    ],
+    "cc": [
+     14,
+     3,
+     1
+    ],
+    "cf": [
+     1,
+     4,
+     13
+    ]
+   },
+   "estadio": "Maracana",
+   "cidade": "Rio de Janeiro",
+   "registradoEm": "2026-11-30T20:33:52.188Z",
+   "atualizadoEm": "2026-11-30T20:33:52.188Z"
+  },
+  {
+   "id": "jmx3q7o6k",
+   "data": "2026-12-02",
+   "liga": "Serie A",
+   "casa": "Gremio RS",
+   "fora": "Mirassol SP",
+   "gc": null,
+   "gf": null,
+   "xgc": 1.37,
+   "xgf": 0.92,
+   "p1": 0.4657,
+   "px": 0.2881,
+   "p2": 0.2462,
+   "o25": 0.4014,
+   "bts": 0.4552,
+   "hora": "21:30",
+   "rodada": 38,
+   "ctx": {
+    "tc": {
+     "pos": 18,
+     "pts": 41,
+     "j": 37
+    },
+    "tf": {
+     "pos": 15,
+     "pts": 44,
+     "j": 37
+    },
+    "ref": {
+     "lider": 81,
+     "g4": 63,
+     "g6": 57,
+     "z4": 41,
+     "n": 20
+    },
+    "h2h": [
+     {
+      "d": "2026-08-05",
+      "c": "Gremio RS",
+      "f": "Mirassol SP",
+      "gc": 1,
+      "gf": 0
+     },
+     {
+      "d": "2026-08-02",
+      "c": "Mirassol SP",
+      "f": "Gremio RS",
+      "gc": 1,
+      "gf": 1
+     },
+     {
+      "d": "2026-07-18",
+      "c": "Mirassol SP",
+      "f": "Gremio RS",
+      "gc": 2,
+      "gf": 1
+     },
+     {
+      "d": "2025-09-13",
+      "c": "Gremio RS",
+      "f": "Mirassol SP",
+      "gc": 0,
+      "gf": 1
+     },
+     {
+      "d": "2025-04-16",
+      "c": "Mirassol SP",
+      "f": "Gremio RS",
+      "gc": 4,
+      "gf": 1
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-11-29",
+      "adv": "Corinthians SP",
+      "m": "f",
+      "gp": 1,
+      "gs": 3,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-24",
+      "adv": "Santos SP",
+      "m": "f",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-19",
+      "adv": "Bahia BA",
+      "m": "c",
+      "gp": 0,
+      "gs": 0,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-07",
+      "adv": "Atletico MG",
+      "m": "f",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-04",
+      "adv": "Flamengo RJ",
+      "m": "f",
+      "gp": 1,
+      "gs": 3,
+      "r": "D"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-11-29",
+      "adv": "Atletico PR",
+      "m": "c",
+      "gp": 3,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-22",
+      "adv": "Fluminense RJ",
+      "m": "f",
+      "gp": 0,
+      "gs": 1,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-14",
+      "adv": "Atletico MG",
+      "m": "c",
+      "gp": 0,
+      "gs": 0,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-03",
+      "adv": "Chapecoense SC",
+      "m": "f",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-10-30",
+      "adv": "Corinthians SP",
+      "m": "f",
+      "gp": 0,
+      "gs": 2,
+      "r": "D"
+     }
+    ],
+    "cc": [
+     8,
+     6,
+     4
+    ],
+    "cf": [
+     3,
+     4,
+     11
+    ]
+   },
+   "estadio": "Gremio Arena",
+   "cidade": "Porto Alegre",
+   "registradoEm": "2026-11-30T20:34:13.676Z",
+   "atualizadoEm": "2026-11-30T20:34:13.676Z"
+  },
+  {
+   "id": "jmx3q7zh2",
+   "data": "2026-12-02",
+   "liga": "Serie A",
+   "casa": "Palmeiras SP",
+   "fora": "Coritiba PR",
+   "gc": null,
+   "gf": null,
+   "xgc": 2.22,
+   "xgf": 0.6,
+   "p1": 0.7397,
+   "px": 0.1783,
+   "p2": 0.0821,
+   "o25": 0.5353,
+   "bts": 0.4076,
+   "hora": "21:30",
+   "rodada": 38,
+   "ctx": {
+    "tc": {
+     "pos": 2,
+     "pts": 74,
+     "j": 37
+    },
+    "tf": {
+     "pos": 12,
+     "pts": 46,
+     "j": 37
+    },
+    "ref": {
+     "lider": 81,
+     "g4": 63,
+     "g6": 57,
+     "z4": 41,
+     "n": 20
+    },
+    "h2h": [
+     {
+      "d": "2026-07-22",
+      "c": "Coritiba PR",
+      "f": "Palmeiras SP",
+      "gc": 1,
+      "gf": 3
+     },
+     {
+      "d": "2023-10-22",
+      "c": "Coritiba PR",
+      "f": "Palmeiras SP",
+      "gc": 0,
+      "gf": 2
+     },
+     {
+      "d": "2023-06-04",
+      "c": "Palmeiras SP",
+      "f": "Coritiba PR",
+      "gc": 3,
+      "gf": 1
+     },
+     {
+      "d": "2022-10-06",
+      "c": "Palmeiras SP",
+      "f": "Coritiba PR",
+      "gc": 4,
+      "gf": 0
+     },
+     {
+      "d": "2022-06-12",
+      "c": "Coritiba PR",
+      "f": "Palmeiras SP",
+      "gc": 0,
+      "gf": 2
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-11-28",
+      "adv": "Estudiantes LP",
+      "m": "c",
+      "gp": 1,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-24",
+      "adv": "Chapecoense SC",
+      "m": "f",
+      "gp": 0,
+      "gs": 3,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-21",
+      "adv": "Flamengo RJ",
+      "m": "c",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-18",
+      "adv": "Cruzeiro MG",
+      "m": "f",
+      "gp": 1,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-08",
+      "adv": "Vasco da Gama RJ",
+      "m": "f",
+      "gp": 1,
+      "gs": 2,
+      "r": "D"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-11-29",
+      "adv": "Flamengo RJ",
+      "m": "c",
+      "gp": 2,
+      "gs": 2,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-21",
+      "adv": "Bahia BA",
+      "m": "f",
+      "gp": 1,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-18",
+      "adv": "Santos SP",
+      "m": "c",
+      "gp": 0,
+      "gs": 1,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-04",
+      "adv": "Internacional RS",
+      "m": "f",
+      "gp": 0,
+      "gs": 1,
+      "r": "D"
+     },
+     {
+      "d": "2026-10-31",
+      "adv": "Vitoria BA",
+      "m": "c",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     }
+    ],
+    "cc": [
+     13,
+     4,
+     1
+    ],
+    "cf": [
+     6,
+     4,
+     8
+    ]
+   },
+   "estadio": "Allianz Parque",
+   "cidade": "Sao Paulo",
+   "registradoEm": "2026-11-30T20:34:28.310Z",
+   "atualizadoEm": "2026-11-30T20:34:28.310Z"
+  },
+  {
+   "id": "jmx3q92k6",
+   "data": "2026-12-02",
+   "liga": "Serie A",
+   "casa": "Remo PA",
+   "fora": "Corinthians SP",
+   "gc": null,
+   "gf": null,
+   "xgc": 1.21,
+   "xgf": 1.23,
+   "p1": 0.3525,
+   "px": 0.2867,
+   "p2": 0.3608,
+   "o25": 0.4413,
+   "bts": 0.5037,
+   "hora": "21:30",
+   "rodada": 38,
+   "ctx": {
+    "tc": {
+     "pos": 19,
+     "pts": 32,
+     "j": 37
+    },
+    "tf": {
+     "pos": 14,
+     "pts": 44,
+     "j": 37
+    },
+    "ref": {
+     "lider": 81,
+     "g4": 63,
+     "g6": 57,
+     "z4": 41,
+     "n": 20
+    },
+    "h2h": [
+     {
+      "d": "2026-07-23",
+      "c": "Corinthians SP",
+      "f": "Remo PA",
+      "gc": 3,
+      "gf": 0
+     },
+     {
+      "d": "2023-04-27",
+      "c": "Corinthians SP",
+      "f": "Remo PA",
+      "gc": 2,
+      "gf": 0
+     },
+     {
+      "d": "2023-04-13",
+      "c": "Remo PA",
+      "f": "Corinthians SP",
+      "gc": 2,
+      "gf": 0
+     },
+     {
+      "d": "2026-11-26",
+      "c": "Sao Paulo SP",
+      "f": "Remo PA",
+      "gc": 3,
+      "gf": 1
+     },
+     {
+      "d": "2026-11-22",
+      "c": "Atletico PR",
+      "f": "Remo PA",
+      "gc": 4,
+      "gf": 2
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-11-26",
+      "adv": "Sao Paulo SP",
+      "m": "f",
+      "gp": 1,
+      "gs": 3,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-22",
+      "adv": "Atletico PR",
+      "m": "f",
+      "gp": 2,
+      "gs": 4,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-18",
+      "adv": "Chapecoense SC",
+      "m": "c",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-05",
+      "adv": "Palmeiras SP",
+      "m": "f",
+      "gp": 1,
+      "gs": 6,
+      "r": "D"
+     },
+     {
+      "d": "2026-10-29",
+      "adv": "Botafogo RJ",
+      "m": "c",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-11-29",
+      "adv": "Gremio RS",
+      "m": "c",
+      "gp": 3,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-25",
+      "adv": "Atletico MG",
+      "m": "f",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-19",
+      "adv": "Botafogo RJ",
+      "m": "c",
+      "gp": 4,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-05",
+      "adv": "Sao Paulo SP",
+      "m": "f",
+      "gp": 0,
+      "gs": 0,
+      "r": "E"
+     },
+     {
+      "d": "2026-10-30",
+      "adv": "Mirassol SP",
+      "m": "c",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     }
+    ],
+    "cc": [
+     5,
+     7,
+     6
+    ],
+    "cf": [
+     3,
+     7,
+     8
+    ]
+   },
+   "estadio": "Mangueirão",
+   "cidade": "Belem",
+   "registradoEm": "2026-11-30T20:35:18.966Z",
+   "atualizadoEm": "2026-11-30T20:35:18.966Z"
+  },
+  {
+   "id": "jmx3q9eio",
+   "data": "2026-12-02",
+   "liga": "Serie A",
+   "casa": "Santos SP",
+   "fora": "Botafogo RJ",
+   "gc": null,
+   "gf": null,
+   "xgc": 1.83,
+   "xgf": 1.19,
+   "p1": 0.5184,
+   "px": 0.2393,
+   "p2": 0.2424,
+   "o25": 0.5832,
+   "bts": 0.591,
+   "hora": "21:30",
+   "rodada": 38,
+   "ctx": {
+    "tc": {
+     "pos": 7,
+     "pts": 53,
+     "j": 37
+    },
+    "tf": {
+     "pos": 16,
+     "pts": 43,
+     "j": 37
+    },
+    "ref": {
+     "lider": 81,
+     "g4": 63,
+     "g6": 57,
+     "z4": 41,
+     "n": 20
+    },
+    "h2h": [
+     {
+      "d": "2026-07-16",
+      "c": "Botafogo RJ",
+      "f": "Santos SP",
+      "gc": 2,
+      "gf": 1
+     },
+     {
+      "d": "2025-10-26",
+      "c": "Botafogo RJ",
+      "f": "Santos SP",
+      "gc": 2,
+      "gf": 2
+     },
+     {
+      "d": "2025-06-01",
+      "c": "Santos SP",
+      "f": "Botafogo RJ",
+      "gc": 0,
+      "gf": 1
+     },
+     {
+      "d": "2023-11-26",
+      "c": "Botafogo RJ",
+      "f": "Santos SP",
+      "gc": 1,
+      "gf": 1
+     },
+     {
+      "d": "2023-07-23",
+      "c": "Santos SP",
+      "f": "Botafogo RJ",
+      "gc": 2,
+      "gf": 2
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-11-29",
+      "adv": "Vitoria BA",
+      "m": "f",
+      "gp": 3,
+      "gs": 2,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-24",
+      "adv": "Gremio RS",
+      "m": "c",
+      "gp": 0,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-18",
+      "adv": "Coritiba PR",
+      "m": "f",
+      "gp": 1,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-02",
+      "adv": "Bragantino SP",
+      "m": "f",
+      "gp": 1,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-10-28",
+      "adv": "Palmeiras SP",
+      "m": "c",
+      "gp": 0,
+      "gs": 0,
+      "r": "E"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-11-29",
+      "adv": "Bahia BA",
+      "m": "c",
+      "gp": 1,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-23",
+      "adv": "Sao Paulo SP",
+      "m": "c",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-19",
+      "adv": "Corinthians SP",
+      "m": "f",
+      "gp": 0,
+      "gs": 4,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-05",
+      "adv": "Atletico MG",
+      "m": "c",
+      "gp": 1,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-10-29",
+      "adv": "Remo PA",
+      "m": "f",
+      "gp": 1,
+      "gs": 2,
+      "r": "D"
+     }
+    ],
+    "cc": [
+     6,
+     7,
+     5
+    ],
+    "cf": [
+     4,
+     3,
+     11
+    ]
+   },
+   "estadio": "Vila Belmiro",
+   "cidade": "Santos",
+   "registradoEm": "2026-11-30T20:35:34.464Z",
+   "atualizadoEm": "2026-11-30T20:35:34.464Z"
+  },
+  {
+   "id": "jmx3q9txi",
+   "data": "2026-12-02",
+   "liga": "Serie A",
+   "casa": "Vasco da Gama RJ",
+   "fora": "Vitoria BA",
+   "gc": null,
+   "gf": null,
+   "xgc": 1.89,
+   "xgf": 1.11,
+   "p1": 0.5493,
+   "px": 0.2342,
+   "p2": 0.2165,
+   "o25": 0.5775,
+   "bts": 0.5754,
+   "hora": "21:30",
+   "rodada": 38,
+   "ctx": {
+    "tc": {
+     "pos": 10,
+     "pts": 50,
+     "j": 37
+    },
+    "tf": {
+     "pos": 13,
+     "pts": 44,
+     "j": 37
+    },
+    "ref": {
+     "lider": 81,
+     "g4": 63,
+     "g6": 57,
+     "z4": 41,
+     "n": 20
+    },
+    "h2h": [
+     {
+      "d": "2026-09-03",
+      "c": "Vitoria BA",
+      "f": "Vasco da Gama RJ",
+      "gc": 0,
+      "gf": 2
+     },
+     {
+      "d": "2026-08-27",
+      "c": "Vasco da Gama RJ",
+      "f": "Vitoria BA",
+      "gc": 1,
+      "gf": 0
+     },
+     {
+      "d": "2026-07-16",
+      "c": "Vitoria BA",
+      "f": "Vasco da Gama RJ",
+      "gc": 1,
+      "gf": 0
+     },
+     {
+      "d": "2025-10-05",
+      "c": "Vasco da Gama RJ",
+      "f": "Vitoria BA",
+      "gc": 4,
+      "gf": 3
+     },
+     {
+      "d": "2025-05-10",
+      "c": "Vitoria BA",
+      "f": "Vasco da Gama RJ",
+      "gc": 2,
+      "gf": 1
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-11-29",
+      "adv": "Atletico MG",
+      "m": "f",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-22",
+      "adv": "Bragantino SP",
+      "m": "f",
+      "gp": 0,
+      "gs": 1,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-19",
+      "adv": "Internacional RS",
+      "m": "c",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-14",
+      "adv": "Chapecoense SC",
+      "m": "f",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-08",
+      "adv": "Palmeiras SP",
+      "m": "c",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-11-29",
+      "adv": "Santos SP",
+      "m": "c",
+      "gp": 2,
+      "gs": 3,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-23",
+      "adv": "Internacional RS",
+      "m": "f",
+      "gp": 5,
+      "gs": 2,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-19",
+      "adv": "Bragantino SP",
+      "m": "c",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-06",
+      "adv": "Fluminense RJ",
+      "m": "c",
+      "gp": 0,
+      "gs": 3,
+      "r": "D"
+     },
+     {
+      "d": "2026-10-31",
+      "adv": "Coritiba PR",
+      "m": "f",
+      "gp": 0,
+      "gs": 2,
+      "r": "D"
+     }
+    ],
+    "cc": [
+     9,
+     3,
+     6
+    ],
+    "cf": [
+     1,
+     6,
+     11
+    ]
+   },
+   "estadio": "Sao Januario",
+   "cidade": "Rio de Janeiro",
+   "registradoEm": "2026-11-30T20:35:54.438Z",
+   "atualizadoEm": "2026-11-30T20:35:54.438Z"
   }
  ],
- "atualizado": "2026-11-25"
+ "atualizado": "2026-11-30"
 }
