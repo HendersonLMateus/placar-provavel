@@ -14,7 +14,24 @@ function probs(lh, la){
   }
   return {p1: H, px: D, p2: A, o25: O, bts: B};
 }
+/* Encolhimento no começo da temporada: com poucos jogos, as médias de cada time oscilam muito. Quando o número de jogos
+   disputados é conhecido (jc = mandante, jf = visitante), cada média é puxada para a média da liga como se o time tivesse
+   K jogos "médios" a mais. Testado em 7 temporadas (Brasileirão 2025 e 2026, Inglaterra 2023-24 a 2025-26, Espanha e
+   Itália 2024-25): melhorou o log loss em todas, com o maior ganho nas primeiras rodadas. Sem jc/jf, nada muda. */
+var K_ENCOLHE = 5;
+function encolher(e){
+  var jc = +e.jc, jf = +e.jf;
+  if (!(jc > 0 && jf > 0)) return e;
+  var m = (e.lgH + e.lgA) / 2, K = K_ENCOLHE;
+  var s = function(media, n, alvo){ return (media * n + K * alvo) / (n + K); };
+  return Object.assign({}, e, {
+    cMarc: s(e.cMarc, jc, m), cSof: s(e.cSof, jc, m), fMarc: s(e.fMarc, jf, m), fSof: s(e.fSof, jf, m),
+    cMarcCasa: s(e.cMarcCasa, jc / 2, e.lgH), cSofCasa: s(e.cSofCasa, jc / 2, e.lgA),
+    fMarcFora: s(e.fMarcFora, jf / 2, e.lgA), fSofFora: s(e.fSofFora, jf / 2, e.lgH)
+  });
+}
 function prever(e){
+  e = encolher(e);
   var m = (e.lgH + e.lgA) / 2;
   var lh1 = e.cMarcCasa * e.fSofFora / e.lgH, la1 = e.fMarcFora * e.cSofCasa / e.lgA;
   var lh2 = e.lgH * (e.cMarc / m) * (e.fSof / m), la2 = e.lgA * (e.fMarc / m) * (e.cSof / m);
@@ -60,6 +77,9 @@ function ler(texto){
     out.data = dt.toISOString().slice(0, 10); out.hora = h[3].padStart(2, "0") + ":" + h[4];
   }
   try { out.ctx = lerContexto(L, out.casa, out.fora); } catch (e) { out.ctx = null; }
+  // Jogos disputados por cada time no campeonato (da classificação), usados no encolhimento do começo da temporada
+  if (out.ctx && out.ctx.tc) out.jc = out.ctx.tc.j;
+  if (out.ctx && out.ctx.tf) out.jf = out.ctx.tf.j;
   return {dados: out, faltando: faltando};
 }
 
