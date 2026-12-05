@@ -150,3 +150,20 @@ a:focus-visible{outline:2px solid var(--c2);outline-offset:2px}
   .topo .menu{grid-column:1 / -1;grid-row:2;margin-left:0;gap:16px}
   .topo .idioma{grid-column:2;grid-row:1}
 }
+
+/* ---------- campeonato ---------- */
+.campeonatos{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.camp{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px;background:var(--surface);max-width:100%;box-sizing:border-box}
+.camp a{display:inline-flex;align-items:baseline;justify-content:center;gap:6px;padding:6px 14px;border-radius:999px;color:var(--muted);text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.15;white-space:nowrap}
+.camp a small{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.04em}
+.camp a:hover{color:var(--fg)}
+.camp a[aria-current]{background:var(--c1);color:var(--bg)}
+.campeonatos .historico{font-size:.88rem;color:var(--muted)}
+.campeonatos .historico:hover{color:var(--fg)}
+.h1-comp{display:block;font-size:.5em;color:var(--c1);margin-top:4px}
+@media (max-width:520px){
+  .campeonatos{flex-direction:column;align-items:stretch}
+  .camp{display:flex}
+  .camp a{flex:1;padding:7px 8px;font-size:1rem}
+  .campeonatos .historico{align-self:flex-end}
+}
