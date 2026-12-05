@@ -47,28 +47,58 @@ const slugify = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowe
 const NOMES = fs.existsSync(path.join(RAIZ, "nomes.json")) ? JSON.parse(fs.readFileSync(path.join(RAIZ, "nomes.json"), "utf8")) : {};
 const nomeTime = (t) => NOMES[t] || String(t || "").replace(/\s+[A-Z]{2}$/, "");
 const hoje = new Date().toISOString().slice(0, 10);
-// Temporada do jogo: o Brasileirão vai de janeiro a dezembro, então é o ano da data (ou o campo "temporada", se existir).
-const temporada = (j) => +(j.temporada || String(j.data || "").slice(0, 4)) || null;
-// As rodadas de 2026 foram publicadas sem o ano no endereço; mantemos esses endereços para não perder a indexação.
-const TEMPORADA_SEM_ANO = 2026;
+
+/* ---------- campeonatos ---------- */
+// Cada campeonato tem a própria página inicial, lista de times, rodadas e balanços. O seletor no topo troca de campeonato
+// do mesmo jeito que o seletor de idioma troca de idioma. O Brasileirão fica na raiz do site (endereços já indexados).
+// temporada: o Brasileirão vai de janeiro a dezembro ("2026"); a Premier League vai de agosto a maio ("2026-27").
+const anoCivil = (d) => d.slice(0, 4);
+const anoCruzado = (d) => { const a = +d.slice(0, 4), m = +d.slice(5, 7), ini = m >= 7 ? a : a - 1; return `${ini}-${String((ini + 1) % 100).padStart(2, "0")}`; };
+const COMPS = [
+  { id: "br", nome: "Brasileirão", de: "do", em: "no", pasta: "", slug: "brasileirao", pais: "BR", rebaixa: 17,
+    temporadaDe: anoCivil, proxima: (t) => String(+t + 1), rotulo: (t) => t, curto: (t) => t, semAno: "2026",
+    top4: ["G-4", "top 4"], top6: ["G-6", "top 6"], fuso: ["", " (Brasília time)"],
+    sobre: ["o Brasileirão", "Brazil's top football league (Brasileirão)"], titulo: ["prognósticos e probabilidades do Brasileirão", "Brazilian league match predictions and probabilities"],
+    teste: ["No teste com 2.280 jogos da Série A de 2019 a 2024, o favorito do modelo venceu em 48,7% das vezes, contra 46,2% de escolher sempre o mandante.",
+      "In a test on 2,280 Série A matches from 2019 to 2024, the model's favourite won 48.7% of the time, against 46.2% for always picking the home team."] },
+  { id: "pl", nome: "Premier League", de: "da", em: "na", pasta: "premier-league/", slug: "premier-league", pais: "GB", rebaixa: 18, liga: /premier/i,
+    temporadaDe: anoCruzado, proxima: (t) => { const a = +t.slice(0, 4) + 1; return `${a}-${String((a + 1) % 100).padStart(2, "0")}`; },
+    rotulo: (t) => t.replace("-", "/"), curto: (t) => t.slice(2).replace("-", "/"),
+    top4: ["top 4", "top 4"], top6: ["top 6", "top 6"], fuso: [" (horário de Londres)", " (UK time)"],
+    sobre: ["a Premier League", "the Premier League"], titulo: ["prognósticos e probabilidades da Premier League", "Premier League match predictions and probabilities"],
+    teste: ["No teste com 1.077 jogos da Premier League de 2023-24 a 2025-26, prevendo cada um só com dados anteriores a ele, o favorito do modelo venceu em 50,3% das vezes, contra 42,9% de escolher sempre o mandante.",
+      "In a test on 1,077 Premier League matches from 2023-24 to 2025-26, predicting each one using only earlier data, the model's favourite won 50.3% of the time, against 42.9% for always picking the home team."] },
+];
+const COMP = Object.fromEntries(COMPS.map((c) => [c.id, c]));
+const compDaLiga = (liga) => COMPS.find((c) => c.liga && c.liga.test(liga || "")) || COMPS[0];
+let cp = COMPS[0];                      // campeonato da página que está sendo gerada
+const noC = (c = cp) => T(`${c.em} ${c.nome}`, `in the ${c.nome}`);
+const doC = (c = cp) => T(`${c.de} ${c.nome}`, `${c.nome}`);
+const nomeTemp = (t, c = cp) => `${c.nome} ${c.rotulo(t)}`;
+// Temporada do jogo (texto): campo "temporada" se existir, senão calculada pela data conforme o campeonato.
+const temporada = (j) => (j.temporada ? String(j.temporada) : j.data ? compDaLiga(j.liga).temporadaDe(j.data) : null);
+const temporadaHoje = (c) => c.temporadaDe(hoje);
 const maxData = (...ds) => ds.filter(Boolean).sort().pop();
 
 /* ---------- endereços ---------- */
 // Todos os endereços são relativos à raiz do site; cada página soma o prefixo "raiz" ("./", "../", "../../").
 const U = {
-  inicio: (l = lg) => (l === "en" ? "en/" : ""),
-  times: (l = lg) => (l === "en" ? "en/teams.html" : "times.html"),
+  inicio: (l = lg, c = cp) => (l === "en" ? "en/" : "") + c.pasta,
+  times: (l = lg, c = cp) => (l === "en" ? `en/${c.pasta}teams.html` : `${c.pasta}times.html`),
+  historico: (l = lg) => (l === "en" ? "en/competitions.html" : "campeonatos.html"),
   metodo: (l = lg) => (l === "en" ? "en/how-it-works.html" : "como-funciona.html"),
   jogo: (j, l = lg) => {
     const fim = j.data ? "-" + j.data : "-" + j.id;
     return l === "en" ? `en/matches/${slugify(j.casa)}-vs-${slugify(j.fora)}${fim}.html` : `jogos/${slugify(j.casa)}-x-${slugify(j.fora)}${fim}.html`;
   },
   time: (t, l = lg) => (l === "en" ? `en/teams/${slugify(t)}.html` : `times/${slugify(t)}.html`),
-  rodada: (liga, n, l = lg, temp = TEMPORADA_SEM_ANO) => {
-    const s = slugify(liga.replace(/^Brasileirão\s+/, "")) + (temp && temp !== TEMPORADA_SEM_ANO ? "-" + temp : "");
+  // As rodadas do Brasileirão 2026 foram publicadas sem o ano no endereço; mantemos esses endereços.
+  rodada: (liga, n, l = lg, temp) => {
+    const c = compDaLiga(liga);
+    const s = c.id === "br" ? slugify(liga.replace(/^Brasileirão\s+/, "")) + (temp && temp !== c.semAno ? "-" + temp : "") : `${c.slug}-${temp}`;
     return l === "en" ? `en/rounds/${s}-round-${n}.html` : `rodadas/${s}-rodada-${n}.html`;
   },
-  temporada: (t, l = lg) => (l === "en" ? `en/seasons/brasileirao-${t}.html` : `temporadas/brasileirao-${t}.html`),
+  temporada: (t, l = lg, c = cp) => (l === "en" ? `en/seasons/${c.slug}-${t}.html` : `temporadas/${c.slug}-${t}.html`),
 };
 const arquivo = (u) => (u === "" ? "index.html" : u.endsWith("/") ? u + "index.html" : u);
 const raizDe = (u) => { const n = arquivo(u).split("/").length - 1; return n ? "../".repeat(n) : "./"; };
@@ -135,7 +165,12 @@ function avisoIdioma(alt, raiz) {
 </script>`;
 }
 
-function pagina({ titulo, descricao, alt, corpo, jsonld, tipo = "website", noindex = false }) {
+// Seletor de campeonato, com a temporada de cada um. Leva à página equivalente no outro campeonato (altC) ou ao início dele.
+function barraCampeonatos(altC, raiz, neutro) {
+  const itens = COMPS.map((c) => `<a href="${raiz}${(altC && altC[c.id]) || U.inicio(lg, c)}"${!neutro && c.id === cp.id ? ' aria-current="true"' : ""}>${esc(c.nome)} <small>${esc(c.curto(atualDe[c.id]))}</small></a>`).join("");
+  return `<div class="campeonatos"><div class="camp" role="group" aria-label="${T("Campeonato", "Competition")}">${itens}</div><a class="historico" href="${raiz}${U.historico()}">${T("Histórico de campeonatos", "Competition history")}</a></div>`;
+}
+function pagina({ titulo, descricao, alt, corpo, jsonld, tipo = "website", noindex = false, altC = null, neutro = false, semIndice = false }) {
   const caminho = alt[lg];
   const raiz = noindex ? BASE + "/" : raizDe(caminho);
   const canon = absoluto(caminho);
@@ -150,6 +185,7 @@ function pagina({ titulo, descricao, alt, corpo, jsonld, tipo = "website", noind
 <meta name="description" content="${esc(descricao)}">
 ${site.goatcounter && !noindex ? `<script data-goatcounter="${esc(site.goatcounter)}" async src="https://gc.zgo.at/count.js"></script>` : ""}
 ${site.googleVerificacao ? `<meta name="google-site-verification" content="${esc(site.googleVerificacao)}">` : ""}
+${semIndice && !noindex ? '<meta name="robots" content="noindex">' : ""}
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canon}">
 <link rel="alternate" hreflang="pt-BR" href="${absoluto(alt.pt)}">
 <link rel="alternate" hreflang="en" href="${absoluto(alt.en)}">
@@ -176,6 +212,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 <div class="wrap">
 ${noindex ? "" : avisoIdioma(alt, raiz)}
 <nav class="topo" aria-label="${T("Principal", "Main")}"><a class="marca" href="${raiz}${U.inicio()}">${esc(site.nome)}</a><span class="menu"><a href="${raiz}${U.inicio()}"${atual(U.inicio())}>${T("Previsões", "Predictions")}</a><a href="${raiz}${U.times()}"${atual(U.times())}>${T("Times", "Teams")}</a><a href="${raiz}${metodo}"${atual(metodo)}>${T("Como funciona", "How it works")}</a></span>${noindex ? "" : seletorIdioma(alt, raiz)}</nav>
+${noindex ? "" : barraCampeonatos(altC, raiz, neutro)}
 ${corpo}
 <footer class="aviso"><p>${T("O Placar Provável é um projeto de estatística aplicada ao futebol. As probabilidades vêm de um modelo matemático de gols, calculado com dados públicos das partidas, e mostram tendências, não certezas: um resultado com 60% de chance deixa de acontecer em 4 de cada 10 jogos. Erros e acertos ficam registrados no histórico do modelo.",
     "Placar Provável is a statistics project about football. The probabilities come from a mathematical goals model built on public match data, and they show tendencies, not certainties: an outcome with a 60% chance fails to happen in 4 out of 10 matches. Hits and misses stay on the model's record.")}${caminho === metodo || noindex ? "" : ` <a href="${raiz}${metodo}">${T("Veja como o modelo funciona", "See how the model works")}</a>.`}</p></footer>
@@ -219,12 +256,14 @@ function situacao(t, ref) {
   const pts = (n) => T(plural(n, "ponto", "pontos"), plural(n, "point", "points"));
   let s = T(`${ord(t.pos)} colocado, com ${t.pts} pontos em ${t.j} jogos`, `${ord(t.pos)} with ${t.pts} points from ${t.j} matches`);
   if (!ref) return s;
+  const g4 = T(cp.top4[0], cp.top4[1]), g6 = T(cp.top6[0], cp.top6[1]);
+  const zr = cp.rebaixa === 18 && ref.p18 != null ? ref.p18 : ref.z4;   // pontos do primeiro time na zona de rebaixamento
   if (t.pos === 1) s += T(", na liderança", ", top of the table");
-  else if (t.pos <= 4) s += ref.lider - t.pts <= 6 ? T(`, a ${pts(ref.lider - t.pts)} do líder`, `, ${pts(ref.lider - t.pts)} off the top`) : T(", no G-4", ", in the top 4");
-  else if (t.pos <= 6) s += T(`, a ${pts(ref.g4 - t.pts)} do G-4`, `, ${pts(ref.g4 - t.pts)} off the top 4`);
-  else if (t.pos >= 17) s += T(", na zona de rebaixamento", ", in the relegation zone");
-  else if (t.pts - ref.z4 <= 6) s += T(`, ${pts(t.pts - ref.z4)} acima da zona de rebaixamento`, `, ${pts(t.pts - ref.z4)} above the relegation zone`);
-  else if (ref.g6 - t.pts <= 6) s += T(`, a ${pts(ref.g6 - t.pts)} do G-6`, `, ${pts(ref.g6 - t.pts)} off the top 6`);
+  else if (t.pos <= 4) s += ref.lider - t.pts <= 6 ? T(`, a ${pts(ref.lider - t.pts)} do líder`, `, ${pts(ref.lider - t.pts)} off the top`) : T(`, no ${g4}`, `, in the ${g4}`);
+  else if (t.pos <= 6) s += T(`, a ${pts(ref.g4 - t.pts)} do ${g4}`, `, ${pts(ref.g4 - t.pts)} off the ${g4}`);
+  else if (t.pos >= cp.rebaixa) s += T(", na zona de rebaixamento", ", in the relegation zone");
+  else if (t.pts - zr <= 6) s += T(`, ${pts(t.pts - zr)} acima da zona de rebaixamento`, `, ${pts(t.pts - zr)} above the relegation zone`);
+  else if (ref.g6 - t.pts <= 6) s += T(`, a ${pts(ref.g6 - t.pts)} do ${g6}`, `, ${pts(ref.g6 - t.pts)} off the ${g6}`);
   return s;
 }
 const vedTexto = (v, e, d) => T(`${plural(v, "vitória", "vitórias")}, ${plural(e, "empate", "empates")} e ${plural(d, "derrota", "derrotas")}`,
@@ -275,13 +314,21 @@ function secaoContexto(j, raiz) {
 }
 
 /* ---------- página de jogo ---------- */
+// Fuso do horário local do jogo, para os dados estruturados: Brasília (-03:00) ou Reino Unido (+00:00, +01:00 no horário de verão,
+// do último domingo de março ao último domingo de outubro).
+function fusoDoJogo(d) {
+  if (cp.id !== "pl") return "-03:00";
+  const a = +d.slice(0, 4), ultDom = (m) => { const x = new Date(Date.UTC(a, m + 1, 0)); return x.getUTCDate() - x.getUTCDay(); };
+  const md = d.slice(5), ini = `03-${String(ultDom(2)).padStart(2, "0")}`, fim = `10-${String(ultDom(9)).padStart(2, "0")}`;
+  return md >= ini && md < fim ? "+01:00" : "+00:00";
+}
 function paginaJogo(j) {
   const c = j.casa, f = j.fora, liga = j.liga;
   const alt = ambos((l) => U.jogo(j, l)), raiz = raizDe(alt[lg]);
   const tops = placares(j.xgc, j.xgf, 5);
   const quando = j.data ? ` (${diaMes(j.data)})` : "";
   const titulo = T(`${c} x ${f}${quando}: prognóstico e probabilidades`, `${c} vs ${f}${quando}: prediction and probabilities`);
-  let descricao = T(`${c} x ${f} pelo ${liga}${j.data ? " em " + dataLonga(j.data) : ""}: ${pct(j.p1)} vitória do ${c}, ${pct(j.px)} empate, ${pct(j.p2)} vitória do ${f}. Placar mais provável ${tops[0].gc} x ${tops[0].gf}.`,
+  let descricao = T(`${c} x ${f} ${cp.de === "da" ? "pela" : "pelo"} ${liga}${j.data ? " em " + dataLonga(j.data) : ""}: ${pct(j.p1)} vitória do ${c}, ${pct(j.px)} empate, ${pct(j.p2)} vitória do ${f}. Placar mais provável ${tops[0].gc} x ${tops[0].gf}.`,
     `${c} vs ${f} in the ${liga}${j.data ? " on " + dataLonga(j.data) : ""}: ${pct(j.p1)} ${c} win, ${pct(j.px)} draw, ${pct(j.p2)} ${f} win. Most likely score ${tops[0].gc}-${tops[0].gf}.`);
   if (j.ctx && j.ctx.tc && j.ctx.tf) descricao += T(` ${ord(j.ctx.tc.pos)} contra ${ord(j.ctx.tf.pos)} na tabela.`, ` ${ord(j.ctx.tc.pos)} against ${ord(j.ctx.tf.pos)} in the table.`);
   const itens = [{ nome: T("Início", "Home"), url: U.inicio() }];
@@ -290,9 +337,9 @@ function paginaJogo(j) {
   // O Google exige o local para marcar um evento; sem estádio cadastrado, a página fica só com a trilha de navegação.
   const evento = j.estadio ? {
     "@type": "SportsEvent", name: T(`${c} x ${f}`, `${c} vs ${f}`), sport: T("Futebol", "Football"), description: descricao, inLanguage: HTML_LANG[lg],
-    ...(j.data ? { startDate: j.hora ? `${j.data}T${j.hora}:00-03:00` : j.data } : {}),
+    ...(j.data ? { startDate: j.hora ? `${j.data}T${j.hora}:00${fusoDoJogo(j.data)}` : j.data } : {}),
     ...(jogado(j) ? {} : { eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode" }),
-    location: { "@type": "Place", name: j.estadio, address: { "@type": "PostalAddress", ...(j.cidade ? { addressLocality: j.cidade } : {}), addressCountry: "BR" } },
+    location: { "@type": "Place", name: j.estadio, address: { "@type": "PostalAddress", ...(j.cidade ? { addressLocality: j.cidade } : {}), addressCountry: cp.pais } },
     homeTeam: { "@type": "SportsTeam", name: c, url: absoluto(U.time(c)) }, awayTeam: { "@type": "SportsTeam", name: f, url: absoluto(U.time(f)) },
     competitor: [{ "@type": "SportsTeam", name: c }, { "@type": "SportsTeam", name: f }],
     image: `${BASE}/og.png`, url: absoluto(alt[lg])
@@ -301,7 +348,7 @@ function paginaJogo(j) {
   const lista = tops.map((p) => `<tr><td>${esc(c)} ${p.gc} x ${p.gf} ${esc(f)}</td><td class="c">${num(p.p * 100, 1)}%</td></tr>`).join("");
   const corpo = `<main class="artigo">
 ${migalhas(itens, raiz)}
-<header><span class="eyebrow">${esc(liga)}${j.rodada ? " · " + T("Rodada", "Round") + " " + j.rodada : ""}${j.data ? " · " + dataLonga(j.data) : ""}${j.hora ? " · " + j.hora + T("", " (Brasília time)") : ""}</span><h1>${esc(c)} ${T("x", "vs")} ${esc(f)}: ${T("prognóstico, probabilidades e placar provável", "prediction, probabilities and likely score")}</h1></header>
+<header><span class="eyebrow">${esc(liga)}${j.rodada ? " · " + T("Rodada", "Round") + " " + j.rodada : ""}${j.data ? " · " + dataLonga(j.data) : ""}${j.hora ? " · " + j.hora + T(cp.fuso[0], cp.fuso[1]) : ""}</span><h1>${esc(c)} ${T("x", "vs")} ${esc(f)}: ${T("prognóstico, probabilidades e placar provável", "prediction, probabilities and likely score")}</h1></header>
 ${jogado(j) ? `<p class="destaque ${fav(j) === res(j) ? "ok" : "bad"}">${esc(textoResultado(j))}</p>` : ""}
 <div class="games solo">${cartao(j)}</div>
 <section><h2>${T("Quem é o favorito", "Who is the favourite")}</h2><p>${esc(resumoJogo(j))}</p></section>
@@ -348,7 +395,7 @@ function gradeTimes(times, raiz) {
   return `<ul class="grade-times">${ordenados.map((t) => {
     const prox = t.jogos.filter((j) => !jogado(j)).sort((a, b) => ordData(a, b, 1))[0];
     const adv = prox ? (prox.casa === t.nome ? prox.fora : prox.casa) : null;
-    const zona = t.tab && t.ref ? (t.tab.pos <= 4 ? "g4" : t.tab.pos >= 17 ? "z4" : "") : "";
+    const zona = t.tab && t.ref ? (t.tab.pos <= 4 ? "g4" : t.tab.pos >= cp.rebaixa ? "z4" : "") : "";
     return `<li><a href="${raiz}${U.time(t.nome)}"${zona ? ` class="${zona}"` : ""}>` +
       (t.tab ? `<span class="pos">${ord(t.tab.pos)}</span>` : "") +
       `<span class="nome">${esc(t.nome)}</span>` +
@@ -377,41 +424,49 @@ function gradeRodadas(rodadas, raiz) {
     const abertos = r.jogos.filter((j) => !jogado(j)).length;
     const estado = abertos ? T(`${abertos} a jogar`, `${abertos} to play`) : T("encerrada", "completed");
     return `<li><a href="${raiz}${U.rodada(r.liga, r.n, lg, r.temp)}"${abertos ? ' class="aberta"' : ""}>` +
-      `<span class="nome">${T("Rodada", "Round")} ${r.n} <small>${esc(r.liga.replace(/^Brasileirão\s+/, ""))}${r.temp ? " " + r.temp : ""}</small></span>` +
+      `<span class="nome">${T("Rodada", "Round")} ${r.n} <small>${esc(r.liga.replace(/^Brasileirão\s+/, ""))}${r.temp ? " " + esc(compDaLiga(r.liga).rotulo(r.temp)) : ""}</small></span>` +
       `<span class="info">${T(plural(r.jogos.length, "jogo", "jogos"), plural(r.jogos.length, "match", "matches"))}${periodo ? " · " + periodo : ""}</span>` +
       `<span class="info estado">${estado}</span></a></li>`;
   }).join("")}</ul>`;
 }
 
 /* ---------- página inicial ---------- */
-function paginaInicial(jogos, times, rodadas) {
+function paginaInicial(g) {
+  const { jogos, times, rodadas, temporadas } = g;
   const alt = ambos((l) => U.inicio(l)), raiz = raizDe(alt[lg]);
+  const altC = Object.fromEntries(COMPS.map((c) => [c.id, U.inicio(lg, c)]));
   const pend = jogos.filter((j) => !jogado(j)).sort((a, b) => ordData(a, b, 1));
-  // A página inicial mostra a temporada atual: a do próximo jogo, ou a mais recente se não houver jogo aberto.
-  const atual = pend.length ? temporada(pend[0]) : Math.max(0, ...jogos.map(temporada).filter(Boolean)) || null;
-  const daAtual = jogos.filter((j) => !atual || temporada(j) === atual);
+  // A página inicial mostra a temporada atual do campeonato: a do próximo jogo, ou a mais recente se não houver jogo aberto.
+  const atual = atualDe[cp.id];
+  const daAtual = jogos.filter((j) => temporada(j) === atual);
   const d = desempenho(daAtual);
   const feitos = d.feitos.slice().sort((a, b) => ordData(a, b, -1));
-  const rodadasAtual = rodadas.filter((r) => !atual || r.temp === atual);
+  const rodadasAtual = rodadas.filter((r) => r.temp === atual);
   const anteriores = temporadas.filter((t) => t.ano !== atual);
-  const encerrada = !pend.length && temporadasComBalanco.has(atual);
-  const corpo = `<header><span class="eyebrow">${T("Modelo de gols · Brasileirão", "Goals model · Brazilian league")}${dados.atualizado ? " · " + T("atualizado em", "updated") + " " + dataCurta(dados.atualizado) : ""}</span><h1>${esc(site.nome)}</h1>
-<p class="muted">${T("Prognósticos do Brasileirão calculados por um modelo estatístico de gols, com metodologia aberta e histórico público de acertos. Depois de cada jogo, o resultado entra no placar de desempenho abaixo, acerte ou erre.",
-    "Match probabilities for Brazil's top football league (Brasileirão), calculated by a statistical goals model with an open methodology and a public track record. After every match, the result goes into the scorecard below, hit or miss.")}</p></header>
-${encerrada ? `<p class="destaque ok">${T(`O Brasileirão ${atual} terminou. Veja <a href="${raiz}${U.temporada(atual)}">como o modelo se saiu na temporada inteira</a>, com acertos, erros e as maiores surpresas. As previsões de ${atual + 1} aparecem aqui a partir da primeira rodada.`,
-    `The ${atual} Brasileirão is over. See <a href="${raiz}${U.temporada(atual)}">how the model did across the whole season</a>, with hits, misses and the biggest surprises. Predictions for ${atual + 1} will appear here from the first round.`)}</p>` : ""}
+  const temBalanco = temporadas.some((t) => t.ano === atual);
+  const encerrada = !pend.length && temBalanco;
+  const nt = nomeTemp(atual);
+  const descricao = cp.id === "br" ? descricaoSite() : T(`Probabilidades de um modelo estatístico de gols para jogos ${doC()}: vitória, empate, gols esperados, placar provável e histórico público de acertos.`,
+    `Probabilities from a statistical goals model for ${cp.nome} matches: win, draw, expected goals, most likely score and a public track record.`);
+  const corpo = `<header><span class="eyebrow">${T("Modelo de gols", "Goals model")} · ${esc(nt)}${dados.atualizado ? " · " + T("atualizado em", "updated") + " " + dataCurta(dados.atualizado) : ""}</span><h1>${esc(site.nome)}${cp.id === "br" ? "" : ` <span class="h1-comp">${esc(cp.nome)}</span>`}</h1>
+<p class="muted">${T(`Prognósticos ${doC()} calculados por um modelo estatístico de gols, com metodologia aberta e histórico público de acertos. Depois de cada jogo, o resultado entra no placar de desempenho abaixo, acerte ou erre.`,
+    `Match probabilities for ${cp.sobre[1]}, calculated by a statistical goals model with an open methodology and a public track record. After every match, the result goes into the scorecard below, hit or miss.`)}</p></header>
+${encerrada ? `<p class="destaque ok">${T(`${cp.nome === "Brasileirão" ? "O" : "A"} ${esc(nt)} terminou. Veja <a href="${raiz}${U.temporada(atual)}">como o modelo se saiu na temporada inteira</a>, com acertos, erros e as maiores surpresas. As previsões de ${esc(cp.rotulo(cp.proxima(atual)))} aparecem aqui a partir da primeira rodada.`,
+    `The ${esc(nt)} season is over. See <a href="${raiz}${U.temporada(atual)}">how the model did across the whole season</a>, with hits, misses and the biggest surprises. Predictions for ${esc(cp.rotulo(cp.proxima(atual)))} will appear here from the first round.`)}</p>` : ""}
 <section><h2>${T("Próximos jogos", "Upcoming matches")}</h2>${pend.length ? proximosPorRodada(pend, raiz)
-    : `<div class="empty">${T("Nenhuma previsão aberta no momento. As próximas aparecem aqui antes de cada rodada.", "No open predictions right now. New ones appear here before each round.")}</div>`}</section>
-${rodadasAtual.length ? `<section><h2>${T("Rodadas", "Rounds")}${atual ? " " + atual : ""}</h2>${gradeRodadas(rodadasAtual, raiz)}</section>` : ""}
-<section><h2>${encerrada ? T(`Desempenho em ${atual}`, `Track record in ${atual}`) : T("Desempenho até aqui", "Track record so far")}</h2>${blocoDesempenho(d)}
-<p class="muted nota">${T("Com poucos jogos, esses números oscilam muito. No teste com 2.280 jogos da Série A de 2019 a 2024, o favorito do modelo venceu em 48,7% das vezes, contra 46,2% de escolher sempre o mandante.",
-    "With few matches, these numbers swing a lot. In a test on 2,280 Série A matches from 2019 to 2024, the model's favourite won 48.7% of the time, against 46.2% for always picking the home team.")}${temporadasComBalanco.has(atual) ? ` <a href="${raiz}${U.temporada(atual)}">${T(`Balanço completo de ${atual}`, `Full ${atual} season review`)} →</a>` : ""}</p></section>
-${anteriores.length ? `<section><h2>${T("Temporadas anteriores", "Previous seasons")}</h2><ul class="grade-times grade-rodadas">${anteriores.map((t) => `<li><a href="${raiz}${U.temporada(t.ano)}"><span class="nome">Brasileirão ${t.ano}</span><span class="info">${T(plural(t.jogos.length, "jogo analisado", "jogos analisados"), plural(t.jogos.length, "match analysed", "matches analysed"))}</span><span class="info estado">${T("balanço do modelo", "model review")}</span></a></li>`).join("")}</ul></section>` : ""}
-<section><h2>${T("Resultados", "Results")}</h2>${feitos.length ? tabelaResultados(feitos, raiz) : `<div class="empty">${T("Os resultados aparecem aqui depois de cada jogo.", "Results appear here after each match.")}</div>`}</section>
-<section><h2>${T("Times", "Teams")}</h2>${gradeTimes(times, raiz)}<p class="nota"><a href="${raiz}${U.times()}">${T("Ver a tabela com o próximo jogo de cada time", "See the table with each team's next match")} →</a></p></section>
-<section><h2>${T("Como funciona", "How it works")}</h2><p>${T("O modelo estima os gols esperados de cada time a partir do ataque e da defesa, e calcula a chance de cada placar.", "The model estimates each team's expected goals from attack and defence, then works out the chance of every score.")} <a href="${raiz}${U.metodo()}">${T("Leia a metodologia completa", "Read the full methodology")}</a>.</p></section>`;
-  const jsonld = { "@context": "https://schema.org", "@type": "WebSite", name: site.nome, url: absoluto(alt[lg]), inLanguage: HTML_LANG[lg], description: descricaoSite() };
-  return pagina({ titulo: T(`${site.nome}: prognósticos e probabilidades do Brasileirão`, `${site.nome}: Brazilian league match predictions and probabilities`), descricao: descricaoSite(), alt, corpo, jsonld });
+    : `<div class="empty">${jogos.length ? T("Nenhuma previsão aberta no momento. As próximas aparecem aqui antes de cada rodada.", "No open predictions right now. New ones appear here before each round.")
+      : T(`As previsões ${doC()} começam a aparecer aqui em breve, rodada a rodada.`, `${cp.nome} predictions will start appearing here soon, round by round.`)}</div>`}</section>
+${rodadasAtual.length ? `<section><h2>${T("Rodadas", "Rounds")} ${esc(cp.rotulo(atual))}</h2>${gradeRodadas(rodadasAtual, raiz)}</section>` : ""}
+${jogos.length ? `<section><h2>${encerrada ? T(`Desempenho em ${esc(cp.rotulo(atual))}`, `Track record in ${esc(cp.rotulo(atual))}`) : T("Desempenho até aqui", "Track record so far")}</h2>${blocoDesempenho(d)}
+<p class="muted nota">${T("Com poucos jogos, esses números oscilam muito. ", "With few matches, these numbers swing a lot. ")}${T(cp.teste[0], cp.teste[1])}${temBalanco ? ` <a href="${raiz}${U.temporada(atual)}">${T(`Balanço completo de ${esc(cp.rotulo(atual))}`, `Full ${esc(cp.rotulo(atual))} season review`)} →</a>` : ""}</p></section>` : ""}
+${anteriores.length ? `<section><h2>${T("Temporadas anteriores", "Previous seasons")}</h2><ul class="grade-times grade-rodadas">${anteriores.map((t) => `<li><a href="${raiz}${U.temporada(t.ano)}"><span class="nome">${esc(nomeTemp(t.ano))}</span><span class="info">${T(plural(t.jogos.length, "jogo analisado", "jogos analisados"), plural(t.jogos.length, "match analysed", "matches analysed"))}</span><span class="info estado">${T("balanço do modelo", "model review")}</span></a></li>`).join("")}</ul></section>` : ""}
+${feitos.length ? `<section><h2>${T("Resultados", "Results")}</h2>${tabelaResultados(feitos, raiz)}</section>` : ""}
+${times.length ? `<section><h2>${T("Times", "Teams")}</h2>${gradeTimes(times, raiz)}<p class="nota"><a href="${raiz}${U.times()}">${T("Ver a tabela com o próximo jogo de cada time", "See the table with each team's next match")} →</a></p></section>` : ""}
+<section><h2>${T("Como funciona", "How it works")}</h2><p>${T("O modelo estima os gols esperados de cada time a partir do ataque e da defesa, e calcula a chance de cada placar.", "The model estimates each team's expected goals from attack and defence, then works out the chance of every score.")} <a href="${raiz}${U.metodo()}">${T("Leia a metodologia completa", "Read the full methodology")}</a>. <a href="${raiz}${U.historico()}">${T("Veja o histórico de todos os campeonatos", "See every competition's history")}</a>.</p></section>`;
+  const jsonld = { "@context": "https://schema.org", "@type": "WebSite", name: site.nome, url: absoluto(alt[lg]), inLanguage: HTML_LANG[lg], description: descricao };
+  const titulo = cp.id === "br" ? T(`${site.nome}: prognósticos e probabilidades do Brasileirão`, `${site.nome}: Brazilian league match predictions and probabilities`)
+    : T(`${cp.nome}: prognósticos e probabilidades | ${site.nome}`, `${cp.nome}: match predictions and probabilities | ${site.nome}`);
+  return pagina({ titulo, descricao, alt, corpo, jsonld, altC, semIndice: !jogos.length });
 }
 
 /* ---------- times ---------- */
@@ -437,16 +492,16 @@ function paginaTime(t) {
   const passados = t.jogos.filter(jogado).sort((a, b) => ordData(a, b, -1));
   const itens = [{ nome: T("Início", "Home"), url: U.inicio() }, { nome: T("Times", "Teams"), url: U.times() }, { nome: t.nome, url: alt[lg] }];
   const prox = proximos[0];
-  let intro = T(`Previsões do modelo para os jogos do ${t.nome} no Brasileirão, com probabilidade de vitória, empate e derrota, gols esperados e o histórico de acertos.`,
-    `The model's predictions for ${t.nome} matches in the Brasileirão, with win, draw and loss probabilities, expected goals and the track record.`);
+  let intro = T(`Previsões do modelo para os jogos do ${t.nome} ${noC()}, com probabilidade de vitória, empate e derrota, gols esperados e o histórico de acertos.`,
+    `The model's predictions for ${t.nome} matches ${noC()}, with win, draw and loss probabilities, expected goals and the track record.`);
   if (t.tab) intro = T(`O ${t.nome} é o ${situacao(t.tab, t.ref)}${t.tabData ? ` (dados de ${dataCurta(t.tabData)})` : ""}. `, `${t.nome} are ${situacao(t.tab, t.ref)}${t.tabData ? ` (as of ${dataCurta(t.tabData)})` : ""}. `) + intro;
   let descricao = prox ? T(`Próximo jogo do ${t.nome}: ${prox.casa} x ${prox.fora}${prox.data ? " em " + dataCurta(prox.data) : ""}, com ${pct(prox.casa === t.nome ? prox.p1 : prox.p2)} de chance de vitória do ${t.nome} segundo o modelo.`,
     `${t.nome}'s next match: ${prox.casa} vs ${prox.fora}${prox.data ? " on " + dataCurta(prox.data) : ""}, with a ${pct(prox.casa === t.nome ? prox.p1 : prox.p2)} chance of a ${t.nome} win according to the model.`)
-    : T(`Prognósticos e probabilidades dos jogos do ${t.nome} no Brasileirão, com gols esperados e histórico de acertos do modelo.`, `Predictions and probabilities for ${t.nome} matches in the Brasileirão, with expected goals and the model's track record.`);
+    : T(`Prognósticos e probabilidades dos jogos do ${t.nome} ${noC()}, com gols esperados e histórico de acertos do modelo.`, `Predictions and probabilities for ${t.nome} matches ${noC()}, with expected goals and the model's track record.`);
   if (t.tab) descricao += T(` ${ord(t.tab.pos)} colocado, ${t.tab.pts} pontos.`, ` ${ord(t.tab.pos)} place, ${t.tab.pts} points.`);
   const corpo = `<main class="artigo">
 ${migalhas(itens, raiz)}
-<header><span class="eyebrow">${T("Time", "Team")}</span><h1>${esc(t.nome)}: ${T("próximo jogo, prognóstico e probabilidades", "next match, prediction and probabilities")}</h1><p>${esc(intro)}</p></header>
+<header><span class="eyebrow">${T("Time", "Team")} · ${esc(cp.nome)}</span><h1>${esc(t.nome)}: ${T("próximo jogo, prognóstico e probabilidades", "next match, prediction and probabilities")}</h1><p>${esc(intro)}</p></header>
 ${t.ultimos && t.ultimos.length ? `<section><h2>${T("Últimos jogos", "Recent matches")}</h2><p>${forma(t.ultimos)}</p><p class="muted nota">${esc(T(`${contaForma(t.ultimos)} nos últimos ${t.ultimos.length} jogos, em todas as competições, mais recente à esquerda.`, `${contaForma(t.ultimos)} in the last ${t.ultimos.length} matches, all competitions, most recent on the left.`))}</p></section>` : ""}
 <section><h2>${proximos.length > 1 ? T("Próximos jogos", "Upcoming matches") : T("Próximo jogo", "Next match")}</h2>${proximos.length ? `<div class="games">${proximos.map((j) => link(j, raiz)).join("")}</div>`
     : `<div class="empty">${T(`Nenhuma previsão aberta para o ${esc(t.nome)} no momento.`, `No open predictions for ${esc(t.nome)} right now.`)}</div>`}</section>
@@ -468,14 +523,15 @@ function paginaTimes(times) {
   }).join("");
   const corpo = `<main class="artigo">
 ${migalhas(itens, raiz)}
-<header><span class="eyebrow">Brasileirão</span><h1>${T("Times: próximos jogos e prognósticos", "Teams: upcoming matches and predictions")}</h1><p class="muted">${T("Escolha um time para ver o próximo jogo, as probabilidades calculadas pelo modelo e o histórico de previsões. A posição e os pontos vêm do jogo mais recente analisado de cada time.",
+<header><span class="eyebrow">${esc(nomeTemp(atualDe[cp.id]))}</span><h1>${T(`Times ${doC()}: próximos jogos e prognósticos`, `${cp.nome} teams: upcoming matches and predictions`)}</h1><p class="muted">${T("Escolha um time para ver o próximo jogo, as probabilidades calculadas pelo modelo e o histórico de previsões. A posição e os pontos vêm do jogo mais recente analisado de cada time.",
     "Pick a team to see its next match, the model's probabilities and its prediction history. Position and points come from each team's most recent analysed match.")}</p></header>
-<div class="tablewrap"><table><thead><tr><th class="c">${T("Pos.", "Pos.")}</th><th>${T("Time", "Team")}</th><th class="c">Pts</th><th>${T("Próximo jogo analisado", "Next analysed match")}</th></tr></thead><tbody>${linhas}</tbody></table></div>
+${times.length ? `<div class="tablewrap"><table><thead><tr><th class="c">${T("Pos.", "Pos.")}</th><th>${T("Time", "Team")}</th><th class="c">Pts</th><th>${T("Próximo jogo analisado", "Next analysed match")}</th></tr></thead><tbody>${linhas}</tbody></table></div>`
+  : `<div class="empty">${T("Os times aparecem aqui a partir das primeiras previsões.", "Teams appear here once the first predictions are published.")}</div>`}
 </main>`;
-  return pagina({ titulo: T(`Times do Brasileirão: próximos jogos e prognósticos | ${site.nome}`, `Brasileirão teams: upcoming matches and predictions | ${site.nome}`),
-    descricao: T("Próximo jogo e prognóstico de cada time do Brasileirão, com probabilidades de vitória, empate e derrota calculadas por um modelo estatístico de gols.",
-      "Next match and prediction for every Brasileirão team, with win, draw and loss probabilities from a statistical goals model."),
-    alt, corpo, jsonld: { "@context": "https://schema.org", ...ldMigalhas(itens) } });
+  return pagina({ titulo: T(`Times ${doC()}: próximos jogos e prognósticos | ${site.nome}`, `${cp.nome} teams: upcoming matches and predictions | ${site.nome}`),
+    descricao: T(`Próximo jogo e prognóstico de cada time ${doC()}, com probabilidades de vitória, empate e derrota calculadas por um modelo estatístico de gols.`,
+      `Next match and prediction for every ${cp.nome} team, with win, draw and loss probabilities from a statistical goals model.`),
+    alt, corpo, altC: Object.fromEntries(COMPS.map((c) => [c.id, U.times(lg, c)])), semIndice: !times.length, jsonld: { "@context": "https://schema.org", ...ldMigalhas(itens) } });
 }
 
 /* ---------- rodadas ---------- */
@@ -490,7 +546,7 @@ function agruparRodadas(jogos) {
 }
 function paginaRodada(r) {
   const alt = ambos((l) => U.rodada(r.liga, r.n, l, r.temp)), raiz = raizDe(alt[lg]);
-  const ligaAno = r.temp ? `${r.liga} ${r.temp}` : r.liga;
+  const ligaAno = r.temp ? `${r.liga} ${cp.rotulo(r.temp)}` : r.liga;
   const js = r.jogos.slice().sort((a, b) => ordData(a, b, 1));
   const itens = [{ nome: T("Início", "Home"), url: U.inicio() }, { nome: T(`${ligaAno}, rodada ${r.n}`, `${ligaAno}, round ${r.n}`), url: alt[lg] }];
   const pend = js.filter((j) => !jogado(j)), feitos = js.filter(jogado);
@@ -499,24 +555,24 @@ function paginaRodada(r) {
     : T(` de ${diaMes(datas[0])} a ${dataCurta(datas[datas.length - 1])}`, ` from ${diaMes(datas[0])} to ${dataCurta(datas[datas.length - 1])}`)) : "";
   const corpo = `<main class="artigo">
 ${migalhas(itens, raiz)}
-<header><span class="eyebrow">${esc(ligaAno)}</span><h1>${T(`Rodada ${r.n} do ${esc(ligaAno)}: prognósticos e probabilidades`, `${esc(ligaAno)} round ${r.n}: predictions and probabilities`)}</h1><p class="muted">${esc(T(`${plural(js.length, "jogo analisado", "jogos analisados")}${periodo}. Clique num jogo para ver o contexto, os gols esperados e os placares mais prováveis.`,
+<header><span class="eyebrow">${esc(ligaAno)}</span><h1>${T(`Rodada ${r.n} ${cp.de} ${esc(ligaAno)}: prognósticos e probabilidades`, `${esc(ligaAno)} round ${r.n}: predictions and probabilities`)}</h1><p class="muted">${esc(T(`${plural(js.length, "jogo analisado", "jogos analisados")}${periodo}. Clique num jogo para ver o contexto, os gols esperados e os placares mais prováveis.`,
     `${plural(js.length, "match", "matches")} analysed${periodo}. Pick a match to see the context, expected goals and most likely scores.`))}</p></header>
 ${pend.length ? `<section><h2>${T("Jogos", "Matches")}</h2><div class="games">${pend.map((j) => link(j, raiz)).join("")}</div></section>` : ""}
 ${feitos.length ? `<section><h2>${T("Resultados", "Results")}</h2>${tabelaResultados(feitos, raiz)}</section>` : ""}
-${r.temp && temporadasComBalanco.has(r.temp) ? `<p class="relacionados"><a href="${raiz}${U.temporada(r.temp)}">${T(`Balanço do modelo no Brasileirão ${r.temp}`, `How the model did in the ${r.temp} Brasileirão`)} →</a></p>` : ""}
+${r.temp && temporadasComBalanco.has(`${cp.id}|${r.temp}`) ? `<p class="relacionados"><a href="${raiz}${U.temporada(r.temp)}">${T(`Balanço do modelo ${noC()} ${cp.rotulo(r.temp)}`, `How the model did in the ${nomeTemp(r.temp)} season`)} →</a></p>` : ""}
 </main>`;
-  return pagina({ titulo: T(`Rodada ${r.n} do ${ligaAno}: prognósticos e probabilidades | ${site.nome}`, `${ligaAno} round ${r.n}: predictions and probabilities | ${site.nome}`),
-    descricao: T(`Probabilidades de vitória, empate e placar provável de todos os jogos analisados da rodada ${r.n} do ${ligaAno}${periodo}.`,
+  return pagina({ titulo: T(`Rodada ${r.n} ${cp.de} ${ligaAno}: prognósticos e probabilidades | ${site.nome}`, `${ligaAno} round ${r.n}: predictions and probabilities | ${site.nome}`),
+    descricao: T(`Probabilidades de vitória, empate e placar provável de todos os jogos analisados da rodada ${r.n} ${cp.de} ${ligaAno}${periodo}.`,
       `Win, draw and likely-score probabilities for every analysed match in ${ligaAno} round ${r.n}${periodo}.`),
     alt, corpo, jsonld: { "@context": "https://schema.org", ...ldMigalhas(itens) } });
 }
 
 /* ---------- balanço da temporada ---------- */
 // Uma página por temporada com pelo menos 10 jogos com resultado: acertos, calibração, previsto x real, surpresas.
-function agruparTemporadas(jogos) {
+function agruparTemporadas(jogos, c) {
   const m = new Map();
-  jogos.forEach((j) => { const t = temporada(j); if (!t) return; if (!m.has(t)) m.set(t, { ano: t, jogos: [] }); m.get(t).jogos.push(j); });
-  return [...m.values()].filter((t) => t.jogos.filter(jogado).length >= 10).sort((a, b) => b.ano - a.ano);
+  jogos.forEach((j) => { const t = temporada(j); if (!t) return; if (!m.has(t)) m.set(t, { comp: c, ano: t, jogos: [] }); m.get(t).jogos.push(j); });
+  return [...m.values()].sort((a, b) => (a.ano < b.ano ? 1 : -1));
 }
 const probRes = (j) => ({ "1": j.p1, "X": j.px, "2": j.p2 }[res(j)]);
 const pp = (x) => num(x * 100, 1) + "%";
@@ -546,7 +602,7 @@ function paginaTemporada(t) {
     ? T(`Os mandantes venceram mais do que o modelo previa: ${pct(real.c)} dos jogos, contra ${pct(prev.c)} de probabilidade média.`, `Home teams won more often than the model expected: ${pct(real.c)} of matches, against an average probability of ${pct(prev.c)}.`)
     : T(`Os mandantes venceram menos do que o modelo previa: ${pct(real.c)} dos jogos, contra ${pct(prev.c)} de probabilidade média.`, `Home teams won less often than the model expected: ${pct(real.c)} of matches, against an average probability of ${pct(prev.c)}.`));
   if (Math.abs(dif(real.e, prev.e)) >= 4) achados.push(real.e < prev.e
-    ? T(`Houve menos empates (${pct(real.e)}) do que o modelo esperava (${pct(prev.e)}). Ao longo de muitas temporadas, o Brasileirão costuma ter empate em cerca de um quarto dos jogos, então parte disso deve ser oscilação de amostra pequena.`, `There were fewer draws (${pct(real.e)}) than the model expected (${pct(prev.e)}). Over many seasons, about a quarter of Brasileirão matches end level, so part of this is likely small-sample noise.`)
+    ? T(`Houve menos empates (${pct(real.e)}) do que o modelo esperava (${pct(prev.e)}). Ao longo de muitas temporadas, cerca de um quarto dos jogos ${doC()} termina empatado, então parte disso deve ser oscilação de amostra pequena.`, `There were fewer draws (${pct(real.e)}) than the model expected (${pct(prev.e)}). Over many seasons, about a quarter of ${cp.nome} matches end level, so part of this is likely small-sample noise.`)
     : T(`Houve mais empates (${pct(real.e)}) do que o modelo esperava (${pct(prev.e)}).`, `There were more draws (${pct(real.e)}) than the model expected (${pct(prev.e)}).`));
   const golsOk = Math.abs((real.gc + real.gf) - (prev.gc + prev.gf)) < 0.2 && Math.abs(dif(real.o, prev.o)) < 5;
   achados.push(golsOk
@@ -558,15 +614,16 @@ function paginaTemporada(t) {
       ? T(`Quanto mais confiante o modelo, mais ele acertou: o favorito venceu em ${pct(z.acerto)} dos jogos em que tinha ${z.nome} de chance, contra ${pct(a.acerto)} quando tinha ${a.nome}.`, `The more confident the model, the more often it was right: the favourite won ${pct(z.acerto)} of matches when it had ${z.nome}, against ${pct(a.acerto)} when it had ${a.nome}.`)
       : T(`Nesta amostra, a confiança do modelo não separou bem os jogos: o favorito venceu ${pct(z.acerto)} quando tinha ${z.nome} de chance e ${pct(a.acerto)} quando tinha ${a.nome}. Com poucas dezenas de jogos por faixa, essa comparação ainda oscila muito.`, `In this sample, the model's confidence did not separate matches well: the favourite won ${pct(z.acerto)} with ${z.nome} and ${pct(a.acerto)} with ${a.nome}. With a few dozen matches per band, this comparison still swings a lot.`)); }
   const linhaJogo = (j) => `<tr><td>${diaMes(j.data)}</td><td><a href="${raiz}${U.jogo(j)}">${esc(j.casa)} ${j.gc} – ${j.gf} ${esc(j.fora)}</a></td><td class="c">${pct(probRes(j))}</td></tr>`;
-  const itens = [{ nome: T("Início", "Home"), url: U.inicio() }, { nome: T(`Brasileirão ${t.ano}: balanço do modelo`, `${t.ano} Brasileirão: model review`), url: alt[lg] }];
-  const titulo = T(`Brasileirão ${t.ano}: como o modelo de previsões se saiu${aberta ? " até aqui" : ""}`, `${t.ano} Brasileirão: how the prediction model did${aberta ? " so far" : ""}`);
-  const descricao = T(`Balanço das ${n} previsões do Placar Provável no Brasileirão ${t.ano}: o favorito do modelo venceu ${pct(d.acertos / n)} das vezes. Calibração, previsto x real, maiores surpresas e acertos.`,
-    `Review of Placar Provável's ${n} predictions for the ${t.ano} Brasileirão: the model's favourite won ${pct(d.acertos / n)} of the time. Calibration, predicted vs actual, biggest surprises and best calls.`);
+  const nt = nomeTemp(t.ano);
+  const itens = [{ nome: T("Início", "Home"), url: U.inicio() }, { nome: T(`${nt}: balanço do modelo`, `${nt}: model review`), url: alt[lg] }];
+  const titulo = T(`${nt}: como o modelo de previsões se saiu${aberta ? " até aqui" : ""}`, `${nt}: how the prediction model did${aberta ? " so far" : ""}`);
+  const descricao = T(`Balanço das ${n} previsões do Placar Provável ${noC()} ${cp.rotulo(t.ano)}: o favorito do modelo venceu ${pct(d.acertos / n)} das vezes. Calibração, previsto x real, maiores surpresas e acertos.`,
+    `Review of Placar Provável's ${n} predictions for the ${nt} season: the model's favourite won ${pct(d.acertos / n)} of the time. Calibration, predicted vs actual, biggest surprises and best calls.`);
   const corpo = `<main class="artigo">
 ${migalhas(itens, raiz)}
-<header><span class="eyebrow">${T("Balanço da temporada", "Season review")} · Brasileirão ${t.ano}</span><h1>${esc(titulo)}</h1>
-<p>${esc(T(`O Placar Provável publicou ${plural(n, "previsão", "previsões")} com resultado no Brasileirão ${t.ano}. Todas entram na conta, acertos e erros. Abaixo, o que o modelo acertou, onde errou e o que os números dizem sobre ele.`,
-    `Placar Provável published ${n} predictions with a final result in the ${t.ano} Brasileirão. Every one counts, hits and misses. Below: what the model got right, where it went wrong and what the numbers say about it.`))}</p></header>
+<header><span class="eyebrow">${T("Balanço da temporada", "Season review")} · ${esc(nt)}</span><h1>${esc(titulo)}</h1>
+<p>${esc(T(`O Placar Provável publicou ${plural(n, "previsão", "previsões")} com resultado ${noC()} ${cp.rotulo(t.ano)}. Todas entram na conta, acertos e erros. Abaixo, o que o modelo acertou, onde errou e o que os números dizem sobre ele.`,
+    `Placar Provável published ${n} predictions with a final result in the ${nt} season. Every one counts, hits and misses. Below: what the model got right, where it went wrong and what the numbers say about it.`))}</p></header>
 ${blocoDesempenho(d)}
 <section><h2>${T("Comparado com regras simples", "Compared with simple rules")}</h2>
 <div class="tablewrap"><table><thead><tr><th>${T("Método", "Method")}</th><th class="c">${T("Acerto do resultado", "Result accuracy")}</th><th class="c">Brier</th></tr></thead><tbody>
@@ -608,6 +665,36 @@ ${porRodada.map((r) => `<tr><td><a href="${raiz}${U.rodada(r.liga, r.r, lg, t.an
   return pagina({ titulo: `${titulo} | ${site.nome}`, descricao, alt, corpo, jsonld, tipo: "article" });
 }
 
+/* ---------- histórico de campeonatos ---------- */
+function paginaHistorico() {
+  const alt = ambos((l) => U.historico(l)), raiz = raizDe(alt[lg]);
+  const itens = [{ nome: T("Início", "Home"), url: U.inicio() }, { nome: T("Histórico de campeonatos", "Competition history"), url: alt[lg] }];
+  const blocos = COMPS.map((c) => {
+    const g = G[c.id];
+    const linhas = g.todas.map((t) => {
+      const d = desempenho(t.jogos), n = d.feitos.length, abertos = t.jogos.length - n;
+      const balanco = temporadasComBalanco.has(`${c.id}|${t.ano}`);
+      const estado = t.ano === atualDe[c.id] && abertos ? T("em andamento", "in progress") : abertos ? T(`${abertos} sem resultado`, `${abertos} without result`) : T("encerrada", "completed");
+      return `<tr><td><b>${esc(c.rotulo(t.ano))}</b></td><td class="c">${t.jogos.length}</td><td class="c">${n ? `${pct(d.acertos / n)} (${d.acertos}/${n})` : "—"}</td><td class="c">${n ? num(d.br, 3) : "—"}</td><td>${esc(estado)}</td><td>${balanco ? `<a href="${raiz}${U.temporada(t.ano, lg, c)}">${T("Ver balanço", "See review")}</a>` : t.ano === atualDe[c.id] ? `<a href="${raiz}${U.inicio(lg, c)}">${T("Ver previsões", "See predictions")}</a>` : ""}</td></tr>`;
+    }).join("");
+    return `<section><h2><a href="${raiz}${U.inicio(lg, c)}">${esc(c.nome)}</a></h2>${linhas
+      ? `<div class="tablewrap"><table><thead><tr><th>${T("Temporada", "Season")}</th><th class="c">${T("Jogos analisados", "Matches analysed")}</th><th class="c">${T("Favorito venceu", "Favourite won")}</th><th class="c">Brier</th><th>${T("Situação", "Status")}</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>`
+      : `<div class="empty">${T(`As previsões ${doC(c)} ${c.rotulo(atualDe[c.id])} começam em breve.`, `${c.nome} ${c.rotulo(atualDe[c.id])} predictions start soon.`)}</div>`}</section>`;
+  }).join("\n");
+  const corpo = `<main class="artigo">
+${migalhas(itens, raiz)}
+<header><span class="eyebrow">${T("Campeonatos", "Competitions")}</span><h1>${T("Histórico de campeonatos", "Competition history")}</h1><p class="muted">${T("Todas as temporadas que o Placar Provável acompanhou, com o número de jogos analisados e como o modelo se saiu em cada uma. Erros e acertos ficam no histórico.",
+    "Every season Placar Provável has covered, with the number of matches analysed and how the model did in each. Hits and misses stay on the record.")}</p></header>
+${blocos}
+<p class="muted nota">${T("Brier score: distância entre as probabilidades e o que aconteceu, de 0 (perfeito) a 2; dar um terço de chance para cada resultado dá 0,667. Temporadas com pelo menos 10 jogos com resultado ganham uma página de balanço.",
+    "Brier score: the gap between the probabilities and what happened, from 0 (perfect) to 2; giving each outcome a third scores 0.667. Seasons with at least 10 finished matches get a review page.")}</p>
+</main>`;
+  return pagina({ titulo: T(`Histórico de campeonatos e temporadas | ${site.nome}`, `Competition and season history | ${site.nome}`),
+    descricao: T("Todas as temporadas do Brasileirão e da Premier League acompanhadas pelo Placar Provável, com jogos analisados e o desempenho do modelo em cada uma.",
+      "Every Brasileirão and Premier League season covered by Placar Provável, with matches analysed and the model's track record in each."),
+    alt, corpo, neutro: true, jsonld: { "@context": "https://schema.org", ...ldMigalhas(itens) } });
+}
+
 /* ---------- metodologia ---------- */
 function paginaMetodo() {
   const alt = ambos((l) => U.metodo(l)), raiz = raizDe(alt[lg]);
@@ -625,8 +712,12 @@ ${migalhas(itens, raiz)}
 <div class="tablewrap"><table><thead><tr><th>Method</th><th class="c">Result accuracy</th></tr></thead><tbody>
 <tr><td>This model</td><td class="c"><b>48.7%</b></td></tr><tr><td>Always pick the home team</td><td class="c">46.2%</td></tr><tr><td>Historical league average</td><td class="c">46.2%</td></tr></tbody></table></div>
 <p>When the favourite had 60% or more, it won 66% of the time. The probabilities were also well calibrated: when the model says 30%, the outcome happens close to 30% of the time.</p></section>
-<section><h2>Start of the season</h2><p>In the first rounds, each team's averages come from very few matches and swing a lot. From 2027, when the number of matches played is known, every average is pulled towards the league average as if the team had 5 more average matches. The effect is strong in round 2 and almost disappears by the end of the season. In a test on 7 seasons (Brasileirão 2025 and 2026, England 2023-24 to 2025-26, Spain and Italy 2024-25), this made the probabilities more accurate in every one, with the biggest gain in the early rounds.</p></section>
-${temporadas.length ? `<section><h2>Season reviews</h2><p>${temporadas.map((t) => `<a href="${raiz}${U.temporada(t.ano, "en")}">How the model did in the ${t.ano} Brasileirão</a>`).join(" · ")}</p></section>` : ""}
+<section><h2>The same model in the Premier League</h2><p>The Poisson model with the Dixon-Coles adjustment was first developed on English football data. Before covering the Premier League, we ran this exact model on 1,077 matches from 2023-24 to 2025-26, again predicting each one using only earlier matches from the same season.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th class="c">Result accuracy</th></tr></thead><tbody>
+<tr><td>This model</td><td class="c"><b>50.3%</b></td></tr><tr><td>Always pick the home team</td><td class="c">42.9%</td></tr></tbody></table></div>
+<p>When the favourite had 60% or more, it won 67% of the time. The Premier League has bigger gaps between teams than the Brasileirão, so the model stands out more from simple rules there. Its one consistent weakness is that it slightly underestimates high-scoring matches: over 2.5 goals happened 3 to 6 points more often than it predicted.</p></section>
+<section><h2>Start of the season</h2><p>In the first rounds, each team's averages come from very few matches and swing a lot. Since December 2026, when the number of matches played is known, every average is pulled towards the league average as if the team had 5 more average matches. The effect is strong in round 2 and almost disappears by the end of the season. In a test on 7 seasons (Brasileirão 2025 and 2026, England 2023-24 to 2025-26, Spain and Italy 2024-25), this made the probabilities more accurate in every one, with the biggest gain in the early rounds.</p></section>
+${todasTemporadas.length ? `<section><h2>Season reviews</h2><p>${todasTemporadas.map((t) => `<a href="${raiz}${U.temporada(t.ano, "en", t.comp)}">How the model did in the ${esc(nomeTemp(t.ano, t.comp))} season</a>`).join(" · ")}. <a href="${raiz}${U.historico("en")}">Every competition and season</a>.</p></section>` : ""}
 <section><h2>What the model does not do</h2><ul>
 <li>It does not know about injuries, suspensions, rotated line-ups or coaching changes.</li>
 <li>It does not use the table, recent form or head-to-head in the calculation. Those appear on match pages as context only.</li>
@@ -646,8 +737,12 @@ ${migalhas(itens, raiz)}
 <div class="tablewrap"><table><thead><tr><th>Método</th><th class="c">Acerto do resultado</th></tr></thead><tbody>
 <tr><td>Este modelo</td><td class="c"><b>48,7%</b></td></tr><tr><td>Escolher sempre o mandante</td><td class="c">46,2%</td></tr><tr><td>Média histórica da liga</td><td class="c">46,2%</td></tr></tbody></table></div>
 <p>Nos jogos em que o favorito tinha 60% ou mais, ele venceu em 66% das vezes. As probabilidades também se mostraram bem calibradas: quando o modelo diz 30%, o resultado acontece perto de 30% das vezes.</p></section>
-<section><h2>Começo de temporada</h2><p>Nas primeiras rodadas, as médias de cada time vêm de pouquíssimos jogos e oscilam muito. A partir de 2027, quando o número de jogos disputados é conhecido, cada média é puxada para a média da liga como se o time tivesse 5 jogos medianos a mais. O efeito é forte na 2ª rodada e quase some no fim do campeonato. Num teste com 7 temporadas (Brasileirão 2025 e 2026, Inglaterra 2023-24 a 2025-26, Espanha e Itália 2024-25), isso deixou as probabilidades mais precisas em todas, com o maior ganho nas rodadas iniciais.</p></section>
-${temporadas.length ? `<section><h2>Balanço das temporadas</h2><p>${temporadas.map((t) => `<a href="${raiz}${U.temporada(t.ano, "pt")}">Como o modelo se saiu no Brasileirão ${t.ano}</a>`).join(" · ")}</p></section>` : ""}
+<section><h2>O mesmo modelo na Premier League</h2><p>O modelo de Poisson com o ajuste de Dixon-Coles nasceu de dados do futebol inglês. Antes de cobrir a Premier League, rodamos exatamente este modelo em 1.077 jogos de 2023-24 a 2025-26, de novo prevendo cada partida só com jogos anteriores da mesma temporada.</p>
+<div class="tablewrap"><table><thead><tr><th>Método</th><th class="c">Acerto do resultado</th></tr></thead><tbody>
+<tr><td>Este modelo</td><td class="c"><b>50,3%</b></td></tr><tr><td>Escolher sempre o mandante</td><td class="c">42,9%</td></tr></tbody></table></div>
+<p>Quando o favorito tinha 60% ou mais, ele venceu em 67% das vezes. A Premier League tem diferenças maiores entre os times do que o Brasileirão, então o modelo se destaca mais das regras simples por lá. O único ponto fraco constante é subestimar um pouco os jogos com muitos gols: mais de 2,5 gols aconteceu de 3 a 6 pontos acima do previsto.</p></section>
+<section><h2>Começo de temporada</h2><p>Nas primeiras rodadas, as médias de cada time vêm de pouquíssimos jogos e oscilam muito. Desde dezembro de 2026, quando o número de jogos disputados é conhecido, cada média é puxada para a média da liga como se o time tivesse 5 jogos medianos a mais. O efeito é forte na 2ª rodada e quase some no fim do campeonato. Num teste com 7 temporadas (Brasileirão 2025 e 2026, Inglaterra 2023-24 a 2025-26, Espanha e Itália 2024-25), isso deixou as probabilidades mais precisas em todas, com o maior ganho nas rodadas iniciais.</p></section>
+${todasTemporadas.length ? `<section><h2>Balanço das temporadas</h2><p>${todasTemporadas.map((t) => `<a href="${raiz}${U.temporada(t.ano, "pt", t.comp)}">Como o modelo se saiu ${noC(t.comp)} ${esc(t.comp.rotulo(t.ano))}</a>`).join(" · ")}. <a href="${raiz}${U.historico("pt")}">Todos os campeonatos e temporadas</a>.</p></section>` : ""}
 <section><h2>O que o modelo não faz</h2><ul>
 <li>Não sabe de lesões, suspensões, escalação reserva ou troca de técnico.</li>
 <li>Não usa a tabela, a sequência recente nem o confronto direto no cálculo. Esses dados aparecem nas páginas de jogo só como contexto.</li>
@@ -656,8 +751,9 @@ ${temporadas.length ? `<section><h2>Balanço das temporadas</h2><p>${temporadas.
 <p><a href="${raiz}${U.inicio()}">← Ver as previsões</a></p>
 </main>`;
   return pagina({ titulo: T(`Como funciona o modelo | ${site.nome}`, `How the model works | ${site.nome}`),
-    descricao: T("Metodologia do Placar Provável: modelo de Poisson com ajuste Dixon-Coles, gols esperados por ataque e defesa, e teste em 2.280 jogos do Brasileirão.",
-      "Placar Provável methodology: a Poisson model with the Dixon-Coles adjustment, expected goals from attack and defence, tested on 2,280 Brasileirão matches."),
+    descricao: T("Metodologia do Placar Provável: modelo de Poisson com ajuste Dixon-Coles, gols esperados por ataque e defesa, testado em 2.280 jogos do Brasileirão e 1.077 da Premier League.",
+      "Placar Provável methodology: a Poisson model with the Dixon-Coles adjustment, expected goals from attack and defence, tested on 2,280 Brasileirão and 1,077 Premier League matches."),
+    neutro: true,
     alt, corpo, tipo: "article", jsonld: { "@context": "https://schema.org", ...ldMigalhas(itens) } });
 }
 
@@ -668,32 +764,53 @@ fs.mkdirSync(SAIDA, { recursive: true });
 escrever("dados/jogos.json", fs.readFileSync(ARQ_DADOS, "utf8"));
 
 const jogos = dados.jogos.map((j) => Object.assign({}, j, { casa: nomeTime(j.casa), fora: nomeTime(j.fora), liga: nomeLiga(j.liga) }));
-const times = agruparTimes(jogos);
-const rodadas = agruparRodadas(jogos);
-const temporadas = agruparTemporadas(jogos);
-const temporadasComBalanco = new Set(temporadas.map((t) => t.ano));
+const compDe = (j) => compDaLiga(j.liga);
+// Dados de cada campeonato. Balanço de temporada só com pelo menos 10 jogos com resultado.
+const G = {}, atualDe = {};
+COMPS.forEach((c) => {
+  const js = jogos.filter((j) => compDe(j) === c);
+  const todas = agruparTemporadas(js, c);
+  G[c.id] = { jogos: js, times: agruparTimes(js), rodadas: agruparRodadas(js), todas, temporadas: todas.filter((t) => t.jogos.filter(jogado).length >= 10) };
+  const pend = js.filter((j) => !jogado(j)).sort((a, b) => ordData(a, b, 1));
+  atualDe[c.id] = pend.length ? temporada(pend[0]) : todas.length ? todas[0].ano : temporadaHoje(c);
+});
+const todasTemporadas = COMPS.flatMap((c) => G[c.id].temporadas);
+const temporadasComBalanco = new Set(todasTemporadas.map((t) => `${t.comp.id}|${t.ano}`));
 const geral = dados.atualizado || hoje;
 const urls = [];
 const registrar = (alt, mod) => LANGS.forEach((l) => urls.push({ loc: absoluto(alt[l]), mod, alt }));
 
 for (const l of LANGS) {
   lg = l;
-  escrever(arquivo(U.inicio()), paginaInicial(jogos, times, rodadas));
+  cp = COMPS[0];
   escrever(U.metodo(), paginaMetodo());
-  escrever(U.times(), paginaTimes(times));
-  jogos.forEach((j) => escrever(U.jogo(j), paginaJogo(j)));
-  times.forEach((t) => escrever(U.time(t.nome), paginaTime(t)));
-  rodadas.forEach((r) => escrever(U.rodada(r.liga, r.n, lg, r.temp), paginaRodada(r)));
-  temporadas.forEach((t) => escrever(U.temporada(t.ano), paginaTemporada(t)));
+  escrever(U.historico(), paginaHistorico());
+  for (const c of COMPS) {
+    cp = c;
+    const g = G[c.id];
+    escrever(arquivo(U.inicio()), paginaInicial(g));
+    escrever(U.times(), paginaTimes(g.times));
+    g.jogos.forEach((j) => escrever(U.jogo(j), paginaJogo(j)));
+    g.times.forEach((t) => escrever(U.time(t.nome), paginaTime(t)));
+    g.rodadas.forEach((r) => escrever(U.rodada(r.liga, r.n, lg, r.temp), paginaRodada(r)));
+    g.temporadas.forEach((t) => escrever(U.temporada(t.ano), paginaTemporada(t)));
+  }
 }
 lg = "pt";
-registrar(ambos((l) => U.inicio(l)), geral);
-registrar(ambos((l) => U.times(l)), geral);
 registrar(ambos((l) => U.metodo(l)), geral);
-jogos.forEach((j) => registrar(ambos((l) => U.jogo(j, l)), ultimaMudanca(j)));
-times.forEach((t) => registrar(ambos((l) => U.time(t.nome, l)), t.mod || geral));
-rodadas.forEach((r) => registrar(ambos((l) => U.rodada(r.liga, r.n, l, r.temp)), maxData(...r.jogos.map(ultimaMudanca))));
-temporadas.forEach((t) => registrar(ambos((l) => U.temporada(t.ano, l)), maxData(...t.jogos.map(ultimaMudanca))));
+registrar(ambos((l) => U.historico(l)), geral);
+for (const c of COMPS) {
+  cp = c;
+  const g = G[c.id];
+  if (!g.jogos.length) continue;   // campeonato ainda sem previsões: páginas ficam fora do sitemap (e com noindex)
+  registrar(ambos((l) => U.inicio(l)), geral);
+  registrar(ambos((l) => U.times(l)), geral);
+  g.jogos.forEach((j) => registrar(ambos((l) => U.jogo(j, l)), ultimaMudanca(j)));
+  g.times.forEach((t) => registrar(ambos((l) => U.time(t.nome, l)), t.mod || geral));
+  g.rodadas.forEach((r) => registrar(ambos((l) => U.rodada(r.liga, r.n, l, r.temp)), maxData(...r.jogos.map(ultimaMudanca))));
+  g.temporadas.forEach((t) => registrar(ambos((l) => U.temporada(t.ano, l)), maxData(...t.jogos.map(ultimaMudanca))));
+}
+cp = COMPS[0];
 
 // 404 único (o GitHub Pages serve um só), bilíngue
 escrever("404.html", pagina({ titulo: `Página não encontrada · Page not found | ${site.nome}`, descricao: site.descricao, alt: { pt: "404.html", en: "404.html" }, noindex: true,
@@ -710,4 +827,5 @@ escrever("sitemap.txt", urls.map((u) => u.loc).join("\n") + "\n");
 const prefixo = new URL(BASE + "/").pathname;
 escrever("robots.txt", `User-agent: *\nDisallow: ${prefixo}admin.html\n\nSitemap: ${BASE}/sitemap.xml\nSitemap: ${BASE}/sitemap.txt\n`);
 
-console.log(`Site gerado em _site/ (PT + EN): ${jogos.length} jogos (${jogos.filter(jogado).length} com resultado), ${times.length} times, ${rodadas.length} rodadas, ${temporadas.length} balanço(s) de temporada, ${urls.length} URLs no sitemap.`);
+console.log(`Site gerado em _site/ (PT + EN), ${urls.length} URLs no sitemap.`);
+COMPS.forEach((c) => { const g = G[c.id]; console.log(`  ${c.nome} (temporada atual ${c.rotulo(atualDe[c.id])}): ${g.jogos.length} jogos (${g.jogos.filter(jogado).length} com resultado), ${g.times.length} times, ${g.rodadas.length} rodadas, ${g.temporadas.length} balanço(s).`); });
