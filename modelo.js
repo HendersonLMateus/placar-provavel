@@ -113,6 +113,8 @@ function lerContexto(L, casa, fora){
     if (tc) ctx.tc = {pos: tc.pos, pts: tc.pts, j: tc.j};
     if (tf) ctx.tf = {pos: tf.pos, pts: tf.pts, j: tf.j};
     if (tab.length >= 17) ctx.ref = {lider: tab[0].pts, g4: tab[3].pts, g6: tab[5].pts, z4: tab[16].pts, n: tab.length};
+    // 18º colocado: primeiro da zona de rebaixamento em ligas que rebaixam 3 (Premier League)
+    if (tab.length >= 18) ctx.ref.p18 = tab[17].pts;
   }
   // Últimos jogos de cada time e confronto direto
   L.forEach(function(s, i){
