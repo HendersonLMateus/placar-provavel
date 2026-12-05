@@ -7,7 +7,12 @@
 <title>Placar Provável · Administração</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="estilo.css">
-<style>body{margin:0} .passos{counter-reset:p} .passos li{margin-bottom:4px}</style>
+<style>body{margin:0} .passos{counter-reset:p} .passos li{margin-bottom:4px}
+.filtro{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filtro button{background:transparent;color:var(--muted);border-color:var(--line);border-radius:999px;padding:5px 12px;font-weight:500}
+.filtro button[aria-pressed="true"]{background:var(--c1);border-color:var(--c1);color:var(--bg)}
+.comp-tag{font-family:var(--mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.grid select{background:var(--surface);color:var(--fg);border:1px solid var(--line);padding:6px 8px;font:inherit;font-size:.9rem}</style>
 </head>
 <body>
 <div class="wrap">
@@ -23,6 +28,10 @@
       <div class="row" style="margin-top:10px"><button id="btn-add">Adicionar jogo</button><button class="ghost" id="btn-desc">Descartar</button></div>
     </div>
     <p class="msg" id="msg"></p>
+  </section>
+
+  <section>
+    <div class="filtro" id="filtro" role="group" aria-label="Campeonato mostrado nas listas"></div>
   </section>
 
   <section>
@@ -50,7 +59,11 @@
 <script src="modelo.js"></script>
 <script src="comum.js"></script>
 <script>
-var state = {jogos: []}, rascunho = null;
+var state = {jogos: []}, rascunho = null, filtro = "todos";
+/* Campeonatos: a mesma regra do site (scripts/build.js): liga com "Premier" é Premier League; o resto é Brasileirão. */
+var COMPS = [{id: "br", nome: "Brasileirão", liga: "Serie A"}, {id: "pl", nome: "Premier League", liga: "Premier League"}];
+function compDe(liga){ return /premier/i.test(liga || "") ? "pl" : "br"; }
+function nomeComp(id){ return COMPS.filter(function(c){ return c.id === id; })[0].nome; }
 var CAMPOS = [["data","Data (AAAA-MM-DD)"],["hora","Hora local (opcional)"],["rodada","Rodada (opcional)"],["estadio","Estádio (opcional)"],["cidade","Cidade do estádio (opcional)"],["liga","Liga"],["casa","Mandante"],["fora","Visitante"],["lgH","Gols/jogo mandantes da liga"],["lgA","Gols/jogo visitantes da liga"],
   ["cMarc","Mandante: marca (geral)"],["cSof","Mandante: sofre (geral)"],["cMarcCasa","Mandante: marca em casa"],["cSofCasa","Mandante: sofre em casa"],
   ["fMarc","Visitante: marca (geral)"],["fSof","Visitante: sofre (geral)"],["fMarcFora","Visitante: marca fora"],["fSofFora","Visitante: sofre fora"],
@@ -64,21 +77,29 @@ fetch("dados/jogos.json", {cache: "no-store"}).then(function(r){ return r.json()
 
 function render(){
   state.atualizado = new Date().toISOString().slice(0, 10);
-  var pend = state.jogos.filter(function(j){ return !jogado(j); }).sort(function(a, b){ return ordData(a, b, 1); });
-  var feitos = state.jogos.filter(jogado).sort(function(a, b){ return ordData(a, b, -1); });
+  var visiveis = state.jogos.filter(function(j){ return filtro === "todos" || compDe(j.liga) === filtro; });
+  var conta = function(id){ return state.jogos.filter(function(j){ return id === "todos" || compDe(j.liga) === id; }).length; };
+  $("filtro").innerHTML = '<span class="muted">Mostrar:</span>' + [{id: "todos", nome: "Todos"}].concat(COMPS).map(function(c){
+    return '<button type="button" data-filtro="' + c.id + '" aria-pressed="' + (filtro === c.id) + '">' + c.nome + ' (' + conta(c.id) + ')</button>'; }).join("");
+  var pend = visiveis.filter(function(j){ return !jogado(j); }).sort(function(a, b){ return ordData(a, b, 1); });
+  var feitos = visiveis.filter(jogado).sort(function(a, b){ return ordData(a, b, -1); });
   $("pendentes").innerHTML = pend.length ? pend.map(function(j){
     return cartao(j, '<div class="score"><span class="muted">Placar:</span><input id="gc-' + j.id + '" type="number" min="0" aria-label="Gols ' + esc(j.casa) + '"><span>×</span><input id="gf-' + j.id + '" type="number" min="0" aria-label="Gols ' + esc(j.fora) + '">' +
       '<button class="ghost" data-acao="placar" data-id="' + j.id + '">Registrar placar</button><button class="danger" data-acao="remover" data-id="' + j.id + '">Remover</button></div>');
   }).join("") : '<div class="empty">Nenhum jogo aguardando placar.</div>';
-  $("feitos").innerHTML = feitos.length ? '<div class="tablewrap"><table><thead><tr><th>Data</th><th>Jogo</th><th class="c">Placar</th><th class="c">Casa · Emp · Fora</th><th></th></tr></thead><tbody>' +
-    feitos.map(function(j){ return '<tr><td>' + dataBR(j.data) + '</td><td>' + esc(j.casa) + ' × ' + esc(j.fora) + '</td><td class="c">' + j.gc + ' – ' + j.gf + '</td><td class="c">' + pct(j.p1) + ' · ' + pct(j.px) + ' · ' + pct(j.p2) + '</td><td><button class="danger" data-acao="remover" data-id="' + j.id + '">Remover</button></td></tr>'; }).join("") +
+  $("feitos").innerHTML = feitos.length ? '<div class="tablewrap"><table><thead><tr><th>Data</th><th>Campeonato</th><th>Jogo</th><th class="c">Placar</th><th class="c">Casa · Emp · Fora</th><th></th></tr></thead><tbody>' +
+    feitos.map(function(j){ return '<tr><td>' + dataBR(j.data) + '</td><td><span class="comp-tag">' + nomeComp(compDe(j.liga)) + '</span></td><td>' + esc(j.casa) + ' × ' + esc(j.fora) + '</td><td class="c">' + j.gc + ' – ' + j.gf + '</td><td class="c">' + pct(j.p1) + ' · ' + pct(j.px) + ' · ' + pct(j.p2) + '</td><td><button class="danger" data-acao="remover" data-id="' + j.id + '">Remover</button></td></tr>'; }).join("") +
     '</tbody></table></div>' : '<div class="empty">Nenhum resultado ainda.</div>';
   $("saida").value = JSON.stringify(state, null, 1) + "\n";
 }
 
 $("btn-ler").addEventListener("click", function(){
   var r = ler($("colar").value); rascunho = r.dados;
-  $("campos").innerHTML = CAMPOS.map(function(c){ return '<label for="f-' + c[0] + '">' + c[1] + '<input id="f-' + c[0] + '" value="' + esc(rascunho[c[0]] == null ? "" : rascunho[c[0]]) + '"></label>'; }).join("");
+  var cd = compDe(rascunho.liga);
+  $("campos").innerHTML = '<label for="f-comp">Campeonato<select id="f-comp">' + COMPS.map(function(c){ return '<option value="' + c.id + '"' + (c.id === cd ? " selected" : "") + '>' + c.nome + '</option>'; }).join("") + '</select></label>' +
+    CAMPOS.map(function(c){ return '<label for="f-' + c[0] + '">' + c[1] + '<input id="f-' + c[0] + '" value="' + esc(rascunho[c[0]] == null ? "" : rascunho[c[0]]) + '"></label>'; }).join("");
+  // Trocar o campeonato ajusta a liga para o nome que o site reconhece
+  $("f-comp").addEventListener("change", function(){ var c = this.value; if (compDe($("f-liga").value) !== c) $("f-liga").value = COMPS.filter(function(x){ return x.id === c; })[0].liga; });
   $("form").hidden = false;
   msg(r.faltando.length ? "Faltou encontrar: " + r.faltando.join(", ") + ". Preencha à mão." : "Página lida. Confira os números e adicione.", r.faltando.length > 0);
 });
@@ -88,6 +109,8 @@ $("btn-add").addEventListener("click", function(){
   CAMPOS.forEach(function(c){ o[c[0]] = $("f-" + c[0]).value.trim(); });
   var falta = num.filter(function(k){ o[k] = parseFloat(String(o[k]).replace(",", ".")); return !(o[k] > 0); });
   if (!o.casa || !o.fora) falta.push("times");
+  var comp = $("f-comp").value;
+  if (compDe(o.liga) !== comp) o.liga = COMPS.filter(function(x){ return x.id === comp; })[0].liga;
   if (falta.length){ msg("Faltou preencher: " + falta.join(", ") + ".", true); return; }
   var agora = new Date().toISOString();
   var novo = Object.assign({id: "j" + Date.now().toString(36), data: o.data, liga: o.liga, casa: o.casa, fora: o.fora, gc: null, gf: null}, prever(o));
@@ -100,10 +123,12 @@ $("btn-add").addEventListener("click", function(){
   novo.registradoEm = agora; novo.atualizadoEm = agora;
   state.jogos.push(novo);
   $("form").hidden = true; $("colar").value = ""; rascunho = null;
-  msg(o.casa + " × " + o.fora + " adicionado. Depois de terminar, publique no passo 4.");
+  msg(o.casa + " × " + o.fora + " adicionado em " + nomeComp(comp) + ". Depois de terminar, publique no passo 4.");
   render();
 });
 document.addEventListener("click", function(ev){
+  var fb = ev.target.closest("button[data-filtro]");
+  if (fb){ filtro = fb.dataset.filtro; render(); return; }
   var b = ev.target.closest("button[data-acao]"); if (!b) return;
   var id = b.dataset.id;
   if (b.dataset.acao === "placar"){
