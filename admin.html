@@ -53,7 +53,8 @@
 var state = {jogos: []}, rascunho = null;
 var CAMPOS = [["data","Data (AAAA-MM-DD)"],["hora","Hora local (opcional)"],["rodada","Rodada (opcional)"],["estadio","Estádio (opcional)"],["cidade","Cidade do estádio (opcional)"],["liga","Liga"],["casa","Mandante"],["fora","Visitante"],["lgH","Gols/jogo mandantes da liga"],["lgA","Gols/jogo visitantes da liga"],
   ["cMarc","Mandante: marca (geral)"],["cSof","Mandante: sofre (geral)"],["cMarcCasa","Mandante: marca em casa"],["cSofCasa","Mandante: sofre em casa"],
-  ["fMarc","Visitante: marca (geral)"],["fSof","Visitante: sofre (geral)"],["fMarcFora","Visitante: marca fora"],["fSofFora","Visitante: sofre fora"]];
+  ["fMarc","Visitante: marca (geral)"],["fSof","Visitante: sofre (geral)"],["fMarcFora","Visitante: marca fora"],["fSofFora","Visitante: sofre fora"],
+  ["jc","Mandante: jogos disputados (opcional)"],["jf","Visitante: jogos disputados (opcional)"]];
 var $ = function(id){ return document.getElementById(id); };
 function msg(t, erro){ $("msg").textContent = t; $("msg").className = "msg" + (erro ? " err" : ""); }
 
@@ -95,6 +96,7 @@ $("btn-add").addEventListener("click", function(){
   if (rascunho && rascunho.ctx) novo.ctx = rascunho.ctx;
   if (o.estadio) novo.estadio = o.estadio;
   if (o.cidade) novo.cidade = o.cidade;
+  var jc = parseInt(o.jc, 10), jf = parseInt(o.jf, 10); if (jc > 0 && jf > 0){ novo.jc = jc; novo.jf = jf; }
   novo.registradoEm = agora; novo.atualizadoEm = agora;
   state.jogos.push(novo);
   $("form").hidden = true; $("colar").value = ""; rascunho = null;
