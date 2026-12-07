@@ -8170,8 +8170,8 @@
    "liga": "Premier League",
    "casa": "Everton",
    "fora": "Fulham",
-   "gc": null,
-   "gf": null,
+   "gc": 2,
+   "gf": 2,
    "xgc": 1.18,
    "xgf": 0.88,
    "p1": 0.422,
@@ -8337,7 +8337,7 @@
    "jc": 13,
    "jf": 13,
    "registradoEm": "2026-12-05T22:27:12.497Z",
-   "atualizadoEm": "2026-12-05T22:27:12.497Z"
+   "atualizadoEm": "2026-12-07T12:22:12.677Z"
   },
   {
    "id": "jmxazgik0",
@@ -8345,8 +8345,8 @@
    "liga": "Premier League",
    "casa": "Newcastle Utd",
    "fora": "Sunderland",
-   "gc": null,
-   "gf": null,
+   "gc": 0,
+   "gf": 1,
    "xgc": 1.78,
    "xgf": 1,
    "p1": 0.552,
@@ -8512,7 +8512,7 @@
    "jc": 13,
    "jf": 13,
    "registradoEm": "2026-12-05T22:27:26.064Z",
-   "atualizadoEm": "2026-12-05T22:27:26.064Z"
+   "atualizadoEm": "2026-12-07T12:22:24.166Z"
   },
   {
    "id": "jmxazgtrc",
@@ -8520,8 +8520,8 @@
    "liga": "Premier League",
    "casa": "Tottenham",
    "fora": "Arsenal",
-   "gc": null,
-   "gf": null,
+   "gc": 1,
+   "gf": 1,
    "xgc": 1.02,
    "xgf": 1.02,
    "p1": 0.3428,
@@ -8687,8 +8687,8 @@
    "jc": 13,
    "jf": 13,
    "registradoEm": "2026-12-05T22:27:40.584Z",
-   "atualizadoEm": "2026-12-05T22:27:40.584Z"
+   "atualizadoEm": "2026-12-07T12:23:10.853Z"
   }
  ],
- "atualizado": "2026-12-05"
+ "atualizado": "2026-12-07"
 }
