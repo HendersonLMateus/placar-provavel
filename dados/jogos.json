@@ -10263,7 +10263,182 @@
    "jf": 14,
    "registradoEm": "2026-12-10T12:28:30.251Z",
    "atualizadoEm": "2026-12-10T12:28:30.251Z"
+  },
+  {
+   "id": "jmxj2i7p7",
+   "data": "2026-12-14",
+   "liga": "Premier League",
+   "casa": "Hull City",
+   "fora": "Tottenham",
+   "gc": null,
+   "gf": null,
+   "xgc": 1.13,
+   "xgf": 0.83,
+   "p1": 0.4191,
+   "px": 0.321,
+   "p2": 0.2599,
+   "o25": 0.3112,
+   "bts": 0.3871,
+   "hora": "20:00",
+   "rodada": 15,
+   "ctx": {
+    "tc": {
+     "pos": 9,
+     "pts": 21,
+     "j": 14
+    },
+    "tf": {
+     "pos": 10,
+     "pts": 20,
+     "j": 14
+    },
+    "ref": {
+     "lider": 31,
+     "g4": 24,
+     "g6": 22,
+     "z4": 12,
+     "n": 20,
+     "p18": 12
+    },
+    "h2h": [
+     {
+      "d": "2017-05-21",
+      "c": "Hull City",
+      "f": "Tottenham",
+      "gc": 1,
+      "gf": 7
+     },
+     {
+      "d": "2016-12-14",
+      "c": "Tottenham",
+      "f": "Hull City",
+      "gc": 3,
+      "gf": 0
+     },
+     {
+      "d": "2015-05-16",
+      "c": "Tottenham",
+      "f": "Hull City",
+      "gc": 2,
+      "gf": 0
+     },
+     {
+      "d": "2014-11-23",
+      "c": "Hull City",
+      "f": "Tottenham",
+      "gc": 1,
+      "gf": 2
+     },
+     {
+      "d": "2014-02-01",
+      "c": "Hull City",
+      "f": "Tottenham",
+      "gc": 1,
+      "gf": 1
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-12-05",
+      "adv": "Bournemouth",
+      "m": "f",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-12-02",
+      "adv": "Nottingham Forest",
+      "m": "c",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-29",
+      "adv": "Crystal Palace",
+      "m": "f",
+      "gp": 3,
+      "gs": 2,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-22",
+      "adv": "Brighton",
+      "m": "c",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-07",
+      "adv": "Arsenal",
+      "m": "f",
+      "gp": 0,
+      "gs": 1,
+      "r": "D"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-12-06",
+      "adv": "Arsenal",
+      "m": "c",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-12-03",
+      "adv": "Fulham",
+      "m": "c",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-29",
+      "adv": "Sunderland",
+      "m": "f",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-21",
+      "adv": "Ipswich Town",
+      "m": "c",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-07",
+      "adv": "Leeds Utd",
+      "m": "f",
+      "gp": 0,
+      "gs": 1,
+      "r": "D"
+     }
+    ],
+    "cc": [
+     2,
+     5,
+     0
+    ],
+    "cf": [
+     2,
+     2,
+     2
+    ]
+   },
+   "estadio": "KC Stadium",
+   "cidade": "Hull",
+   "jc": 14,
+   "jf": 14,
+   "registradoEm": "2026-12-11T14:14:53.563Z",
+   "atualizadoEm": "2026-12-11T14:14:53.563Z"
   }
  ],
- "atualizado": "2026-12-10"
+ "atualizado": "2026-12-11"
 }
