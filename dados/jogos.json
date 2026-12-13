@@ -8695,8 +8695,8 @@
    "liga": "Premier League",
    "casa": "Fulham",
    "fora": "Brentford",
-   "gc": null,
-   "gf": null,
+   "gc": 0,
+   "gf": 2,
    "xgc": 1.15,
    "xgf": 1.62,
    "p1": 0.2639,
@@ -8862,7 +8862,7 @@
    "jc": 14,
    "jf": 14,
    "registradoEm": "2026-12-09T13:42:27.873Z",
-   "atualizadoEm": "2026-12-09T13:42:27.873Z"
+   "atualizadoEm": "2026-12-13T00:59:33.515Z"
   },
   {
    "id": "jmxg6h2sv",
@@ -8870,8 +8870,8 @@
    "liga": "Premier League",
    "casa": "Ipswich Town",
    "fora": "Newcastle Utd",
-   "gc": null,
-   "gf": null,
+   "gc": 0,
+   "gf": 3,
    "xgc": 1.46,
    "xgf": 1.49,
    "p1": 0.3657,
@@ -9037,7 +9037,7 @@
    "jc": 14,
    "jf": 14,
    "registradoEm": "2026-12-09T13:42:40.495Z",
-   "atualizadoEm": "2026-12-09T13:42:40.495Z"
+   "atualizadoEm": "2026-12-13T00:59:53.250Z"
   },
   {
    "id": "jmxg6hd86",
@@ -9045,8 +9045,8 @@
    "liga": "Premier League",
    "casa": "Liverpool",
    "fora": "Leeds Utd",
-   "gc": null,
-   "gf": null,
+   "gc": 0,
+   "gf": 0,
    "xgc": 1.23,
    "xgf": 0.98,
    "p1": 0.411,
@@ -9212,7 +9212,7 @@
    "jc": 14,
    "jf": 14,
    "registradoEm": "2026-12-09T13:42:54.006Z",
-   "atualizadoEm": "2026-12-09T13:42:54.006Z"
+   "atualizadoEm": "2026-12-13T01:00:02.985Z"
   },
   {
    "id": "jmxg6hl1a",
@@ -9220,8 +9220,8 @@
    "liga": "Premier League",
    "casa": "Manchester City",
    "fora": "Chelsea",
-   "gc": null,
-   "gf": null,
+   "gc": 3,
+   "gf": 3,
    "xgc": 2.19,
    "xgf": 1.32,
    "p1": 0.5677,
@@ -9387,7 +9387,7 @@
    "jc": 14,
    "jf": 14,
    "registradoEm": "2026-12-09T13:43:04.126Z",
-   "atualizadoEm": "2026-12-09T13:43:04.126Z"
+   "atualizadoEm": "2026-12-13T01:00:19.361Z"
   },
   {
    "id": "jmxhj6b77",
@@ -10440,5 +10440,5 @@
    "atualizadoEm": "2026-12-11T14:14:53.563Z"
   }
  ],
- "atualizado": "2026-12-11"
+ "atualizado": "2026-12-13"
 }
