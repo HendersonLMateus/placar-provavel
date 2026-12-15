@@ -10270,8 +10270,8 @@
    "liga": "Premier League",
    "casa": "Hull City",
    "fora": "Tottenham",
-   "gc": null,
-   "gf": null,
+   "gc": 2,
+   "gf": 0,
    "xgc": 1.13,
    "xgf": 0.83,
    "p1": 0.4191,
@@ -10437,8 +10437,8 @@
    "jc": 14,
    "jf": 14,
    "registradoEm": "2026-12-11T14:14:53.563Z",
-   "atualizadoEm": "2026-12-11T14:14:53.563Z"
+   "atualizadoEm": "2026-12-15T19:33:21.242Z"
   }
  ],
- "atualizado": "2026-12-14"
+ "atualizado": "2026-12-15"
 }
