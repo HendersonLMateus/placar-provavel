@@ -10438,7 +10438,882 @@
    "jf": 14,
    "registradoEm": "2026-12-11T14:14:53.563Z",
    "atualizadoEm": "2026-12-15T19:33:21.242Z"
+  },
+  {
+   "id": "jmxq5vsqu",
+   "data": "2026-12-19",
+   "liga": "Premier League",
+   "casa": "Brentford",
+   "fora": "Newcastle Utd",
+   "gc": null,
+   "gf": null,
+   "xgc": 1.76,
+   "xgf": 0.95,
+   "p1": 0.5583,
+   "px": 0.2453,
+   "p2": 0.1964,
+   "o25": 0.508,
+   "bts": 0.5129,
+   "hora": "12:30",
+   "rodada": 16,
+   "ctx": {
+    "tc": {
+     "pos": 5,
+     "pts": 25,
+     "j": 15
+    },
+    "tf": {
+     "pos": 10,
+     "pts": 22,
+     "j": 15
+    },
+    "ref": {
+     "lider": 34,
+     "g4": 26,
+     "g6": 24,
+     "z4": 13,
+     "n": 20,
+     "p18": 12
+    },
+    "h2h": [
+     {
+      "d": "2026-02-07",
+      "c": "Newcastle Utd",
+      "f": "Brentford",
+      "gc": 2,
+      "gf": 3
+     },
+     {
+      "d": "2025-11-09",
+      "c": "Brentford",
+      "f": "Newcastle Utd",
+      "gc": 3,
+      "gf": 1
+     },
+     {
+      "d": "2025-04-02",
+      "c": "Newcastle Utd",
+      "f": "Brentford",
+      "gc": 2,
+      "gf": 1
+     },
+     {
+      "d": "2024-12-18",
+      "c": "Newcastle Utd",
+      "f": "Brentford",
+      "gc": 3,
+      "gf": 1
+     },
+     {
+      "d": "2024-12-07",
+      "c": "Brentford",
+      "f": "Newcastle Utd",
+      "gc": 4,
+      "gf": 2
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-12-12",
+      "adv": "Fulham",
+      "m": "f",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-12-05",
+      "adv": "Manchester City",
+      "m": "c",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-12-02",
+      "adv": "Arsenal",
+      "m": "c",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-28",
+      "adv": "Manchester Utd",
+      "m": "f",
+      "gp": 4,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-23",
+      "adv": "Everton",
+      "m": "c",
+      "gp": 4,
+      "gs": 0,
+      "r": "V"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-12-12",
+      "adv": "Ipswich Town",
+      "m": "f",
+      "gp": 3,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-12-06",
+      "adv": "Sunderland",
+      "m": "c",
+      "gp": 0,
+      "gs": 1,
+      "r": "D"
+     },
+     {
+      "d": "2026-12-02",
+      "adv": "Manchester Utd",
+      "m": "c",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-29",
+      "adv": "Brighton",
+      "m": "f",
+      "gp": 1,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-21",
+      "adv": "Arsenal",
+      "m": "c",
+      "gp": 2,
+      "gs": 2,
+      "r": "E"
+     }
+    ],
+    "cc": [
+     4,
+     3,
+     1
+    ],
+    "cf": [
+     4,
+     1,
+     2
+    ]
+   },
+   "estadio": "Griffin Park",
+   "cidade": "London",
+   "jc": 15,
+   "jf": 15,
+   "registradoEm": "2026-12-16T13:23:49.446Z",
+   "atualizadoEm": "2026-12-16T13:23:49.446Z"
+  },
+  {
+   "id": "jmxq5w165",
+   "data": "2026-12-19",
+   "liga": "Premier League",
+   "casa": "Bournemouth",
+   "fora": "Coventry City",
+   "gc": null,
+   "gf": null,
+   "xgc": 1.94,
+   "xgf": 0.83,
+   "p1": 0.6297,
+   "px": 0.2219,
+   "p2": 0.1484,
+   "o25": 0.5251,
+   "bts": 0.4893,
+   "hora": "15:00",
+   "rodada": 16,
+   "ctx": {
+    "tc": {
+     "pos": 11,
+     "pts": 22,
+     "j": 15
+    },
+    "tf": {
+     "pos": 15,
+     "pts": 15,
+     "j": 15
+    },
+    "ref": {
+     "lider": 34,
+     "g4": 26,
+     "g6": 24,
+     "z4": 13,
+     "n": 20,
+     "p18": 12
+    },
+    "h2h": [
+     {
+      "d": "2022-04-18",
+      "c": "Coventry City",
+      "f": "Bournemouth",
+      "gc": 0,
+      "gf": 3
+     },
+     {
+      "d": "2021-11-27",
+      "c": "Bournemouth",
+      "f": "Coventry City",
+      "gc": 2,
+      "gf": 2
+     },
+     {
+      "d": "2021-04-10",
+      "c": "Bournemouth",
+      "f": "Coventry City",
+      "gc": 4,
+      "gf": 1
+     },
+     {
+      "d": "2020-10-02",
+      "c": "Coventry City",
+      "f": "Bournemouth",
+      "gc": 1,
+      "gf": 3
+     },
+     {
+      "d": "2013-02-26",
+      "c": "Bournemouth",
+      "f": "Coventry City",
+      "gc": 0,
+      "gf": 2
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-12-13",
+      "adv": "Arsenal",
+      "m": "f",
+      "gp": 1,
+      "gs": 4,
+      "r": "D"
+     },
+     {
+      "d": "2026-12-10",
+      "adv": "Viktoria Plzen",
+      "m": "c",
+      "gp": 2,
+      "gs": 3,
+      "r": "D"
+     },
+     {
+      "d": "2026-12-05",
+      "adv": "Hull City",
+      "m": "c",
+      "gp": 0,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-12-02",
+      "adv": "Brighton",
+      "m": "c",
+      "gp": 0,
+      "gs": 0,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-29",
+      "adv": "Fulham",
+      "m": "f",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-12-13",
+      "adv": "Aston Villa",
+      "m": "c",
+      "gp": 0,
+      "gs": 6,
+      "r": "D"
+     },
+     {
+      "d": "2026-12-05",
+      "adv": "Manchester Utd",
+      "m": "f",
+      "gp": 1,
+      "gs": 3,
+      "r": "D"
+     },
+     {
+      "d": "2026-12-01",
+      "adv": "Ipswich Town",
+      "m": "c",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-28",
+      "adv": "Leeds Utd",
+      "m": "f",
+      "gp": 0,
+      "gs": 3,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-21",
+      "adv": "Crystal Palace",
+      "m": "c",
+      "gp": 3,
+      "gs": 2,
+      "r": "V"
+     }
+    ],
+    "cc": [
+     3,
+     3,
+     2
+    ],
+    "cf": [
+     1,
+     0,
+     6
+    ]
+   },
+   "estadio": "Dean Court",
+   "cidade": "Bournemouth",
+   "jc": 15,
+   "jf": 15,
+   "registradoEm": "2026-12-16T13:24:00.365Z",
+   "atualizadoEm": "2026-12-16T13:24:00.365Z"
+  },
+  {
+   "id": "jmxq5w8sd",
+   "data": "2026-12-19",
+   "liga": "Premier League",
+   "casa": "Leeds Utd",
+   "fora": "Fulham",
+   "gc": null,
+   "gf": null,
+   "xgc": 1.35,
+   "xgf": 0.68,
+   "p1": 0.5225,
+   "px": 0.2953,
+   "p2": 0.1822,
+   "o25": 0.3297,
+   "bts": 0.3702,
+   "hora": "15:00",
+   "rodada": 16,
+   "ctx": {
+    "tc": {
+     "pos": 7,
+     "pts": 24,
+     "j": 15
+    },
+    "tf": {
+     "pos": 16,
+     "pts": 13,
+     "j": 15
+    },
+    "ref": {
+     "lider": 34,
+     "g4": 26,
+     "g6": 24,
+     "z4": 13,
+     "n": 20,
+     "p18": 12
+    },
+    "h2h": [
+     {
+      "d": "2026-01-17",
+      "c": "Leeds Utd",
+      "f": "Fulham",
+      "gc": 1,
+      "gf": 0
+     },
+     {
+      "d": "2025-09-13",
+      "c": "Fulham",
+      "f": "Leeds Utd",
+      "gc": 1,
+      "gf": 0
+     },
+     {
+      "d": "2023-04-22",
+      "c": "Fulham",
+      "f": "Leeds Utd",
+      "gc": 2,
+      "gf": 1
+     },
+     {
+      "d": "2023-02-28",
+      "c": "Fulham",
+      "f": "Leeds Utd",
+      "gc": 2,
+      "gf": 0
+     },
+     {
+      "d": "2022-10-23",
+      "c": "Leeds Utd",
+      "f": "Fulham",
+      "gc": 2,
+      "gf": 3
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-12-12",
+      "adv": "Liverpool",
+      "m": "f",
+      "gp": 0,
+      "gs": 0,
+      "r": "E"
+     },
+     {
+      "d": "2026-12-05",
+      "adv": "Ipswich Town",
+      "m": "c",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-12-02",
+      "adv": "Manchester City",
+      "m": "f",
+      "gp": 0,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-28",
+      "adv": "Coventry City",
+      "m": "c",
+      "gp": 3,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-21",
+      "adv": "Chelsea",
+      "m": "f",
+      "gp": 4,
+      "gs": 1,
+      "r": "V"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-12-12",
+      "adv": "Brentford",
+      "m": "c",
+      "gp": 0,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-12-06",
+      "adv": "Everton",
+      "m": "f",
+      "gp": 2,
+      "gs": 2,
+      "r": "E"
+     },
+     {
+      "d": "2026-12-03",
+      "adv": "Tottenham",
+      "m": "f",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-29",
+      "adv": "Bournemouth",
+      "m": "c",
+      "gp": 1,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-21",
+      "adv": "Manchester City",
+      "m": "f",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     }
+    ],
+    "cc": [
+     4,
+     3,
+     0
+    ],
+    "cf": [
+     1,
+     5,
+     2
+    ]
+   },
+   "estadio": "Elland Road",
+   "cidade": "Leeds",
+   "jc": 15,
+   "jf": 15,
+   "registradoEm": "2026-12-16T13:24:10.237Z",
+   "atualizadoEm": "2026-12-16T13:24:10.237Z"
+  },
+  {
+   "id": "jmxq5whxx",
+   "data": "2026-12-19",
+   "liga": "Premier League",
+   "casa": "Manchester City",
+   "fora": "Hull City",
+   "gc": null,
+   "gf": null,
+   "xgc": 1.57,
+   "xgf": 1.28,
+   "p1": 0.4351,
+   "px": 0.2593,
+   "p2": 0.3057,
+   "o25": 0.541,
+   "bts": 0.5766,
+   "hora": "15:00",
+   "rodada": 16,
+   "ctx": {
+    "tc": {
+     "pos": 2,
+     "pts": 28,
+     "j": 15
+    },
+    "tf": {
+     "pos": 6,
+     "pts": 24,
+     "j": 15
+    },
+    "ref": {
+     "lider": 34,
+     "g4": 26,
+     "g6": 24,
+     "z4": 13,
+     "n": 20,
+     "p18": 12
+    },
+    "h2h": [
+     {
+      "d": "2017-04-08",
+      "c": "Manchester City",
+      "f": "Hull City",
+      "gc": 3,
+      "gf": 1
+     },
+     {
+      "d": "2016-12-26",
+      "c": "Hull City",
+      "f": "Manchester City",
+      "gc": 0,
+      "gf": 3
+     },
+     {
+      "d": "2015-12-01",
+      "c": "Manchester City",
+      "f": "Hull City",
+      "gc": 4,
+      "gf": 1
+     },
+     {
+      "d": "2015-02-07",
+      "c": "Manchester City",
+      "f": "Hull City",
+      "gc": 1,
+      "gf": 1
+     },
+     {
+      "d": "2014-09-27",
+      "c": "Hull City",
+      "f": "Manchester City",
+      "gc": 2,
+      "gf": 4
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-12-15",
+      "adv": "Bradford City",
+      "m": "c",
+      "gp": 5,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-12-12",
+      "adv": "Chelsea",
+      "m": "c",
+      "gp": 3,
+      "gs": 3,
+      "r": "E"
+     },
+     {
+      "d": "2026-12-08",
+      "adv": "Barcelona",
+      "m": "f",
+      "gp": 1,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-12-05",
+      "adv": "Brentford",
+      "m": "f",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-12-02",
+      "adv": "Leeds Utd",
+      "m": "c",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-12-14",
+      "adv": "Tottenham",
+      "m": "c",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-12-05",
+      "adv": "Bournemouth",
+      "m": "f",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-12-02",
+      "adv": "Nottingham Forest",
+      "m": "c",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-29",
+      "adv": "Crystal Palace",
+      "m": "f",
+      "gp": 3,
+      "gs": 2,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-22",
+      "adv": "Brighton",
+      "m": "c",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     }
+    ],
+    "cc": [
+     5,
+     2,
+     1
+    ],
+    "cf": [
+     3,
+     1,
+     3
+    ]
+   },
+   "estadio": "Etihad Stadium",
+   "cidade": "Manchester",
+   "jc": 15,
+   "jf": 15,
+   "registradoEm": "2026-12-16T13:24:22.101Z",
+   "atualizadoEm": "2026-12-16T13:24:22.101Z"
+  },
+  {
+   "id": "jmxq5wq31",
+   "data": "2026-12-19",
+   "liga": "Premier League",
+   "casa": "Liverpool",
+   "fora": "Tottenham",
+   "gc": null,
+   "gf": null,
+   "xgc": 1.15,
+   "xgf": 0.78,
+   "p1": 0.4368,
+   "px": 0.3203,
+   "p2": 0.243,
+   "o25": 0.3057,
+   "bts": 0.378,
+   "hora": "17:30",
+   "rodada": 16,
+   "ctx": {
+    "tc": {
+     "pos": 4,
+     "pts": 26,
+     "j": 15
+    },
+    "tf": {
+     "pos": 12,
+     "pts": 20,
+     "j": 15
+    },
+    "ref": {
+     "lider": 34,
+     "g4": 26,
+     "g6": 24,
+     "z4": 13,
+     "n": 20,
+     "p18": 12
+    },
+    "h2h": [
+     {
+      "d": "2026-09-15",
+      "c": "Liverpool",
+      "f": "Tottenham",
+      "gc": 3,
+      "gf": 1
+     },
+     {
+      "d": "2026-03-15",
+      "c": "Liverpool",
+      "f": "Tottenham",
+      "gc": 1,
+      "gf": 1
+     },
+     {
+      "d": "2025-12-20",
+      "c": "Tottenham",
+      "f": "Liverpool",
+      "gc": 1,
+      "gf": 2
+     },
+     {
+      "d": "2025-04-27",
+      "c": "Liverpool",
+      "f": "Tottenham",
+      "gc": 5,
+      "gf": 1
+     },
+     {
+      "d": "2025-02-06",
+      "c": "Liverpool",
+      "f": "Tottenham",
+      "gc": 4,
+      "gf": 0
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-12-12",
+      "adv": "Leeds Utd",
+      "m": "c",
+      "gp": 0,
+      "gs": 0,
+      "r": "E"
+     },
+     {
+      "d": "2026-12-09",
+      "adv": "Porto",
+      "m": "c",
+      "gp": 1,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-12-05",
+      "adv": "Chelsea",
+      "m": "f",
+      "gp": 0,
+      "gs": 3,
+      "r": "D"
+     },
+     {
+      "d": "2026-12-02",
+      "adv": "Sunderland",
+      "m": "c",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-29",
+      "adv": "Everton",
+      "m": "f",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-12-14",
+      "adv": "Hull City",
+      "m": "f",
+      "gp": 0,
+      "gs": 2,
+      "r": "D"
+     },
+     {
+      "d": "2026-12-06",
+      "adv": "Arsenal",
+      "m": "c",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-12-03",
+      "adv": "Fulham",
+      "m": "c",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-11-29",
+      "adv": "Sunderland",
+      "m": "f",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-21",
+      "adv": "Ipswich Town",
+      "m": "c",
+      "gp": 2,
+      "gs": 0,
+      "r": "V"
+     }
+    ],
+    "cc": [
+     3,
+     3,
+     2
+    ],
+    "cf": [
+     2,
+     2,
+     3
+    ]
+   },
+   "estadio": "Anfield",
+   "cidade": "Liverpool",
+   "jc": 15,
+   "jf": 15,
+   "registradoEm": "2026-12-16T13:24:32.653Z",
+   "atualizadoEm": "2026-12-16T13:24:32.653Z"
   }
  ],
- "atualizado": "2026-12-15"
+ "atualizado": "2026-12-16"
 }
