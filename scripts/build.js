@@ -431,6 +431,18 @@ function gradeRodadas(rodadas, raiz) {
 }
 
 /* ---------- página inicial ---------- */
+// Quando o campeonato da página não tem jogo aberto (entre temporadas), a página inicial mostra os próximos jogos dos
+// outros campeonatos, para nunca ficar vazia.
+function outrosCampeonatos(raiz) {
+  return COMPS.filter((c) => c !== cp).map((c) => {
+    const pend = G[c.id].jogos.filter((j) => !jogado(j)).sort((a, b) => ordData(a, b, 1));
+    if (!pend.length) return "";
+    const atual = cp; cp = c;
+    const html = `<section><h2>${T(`Enquanto isso, ${noC(c)}`, `Meanwhile, in the ${c.nome}`)}</h2><p class="muted">${T(`Os próximos jogos ${doC(c)} ${c.rotulo(atualDe[c.id])} com as probabilidades do modelo.`, `Upcoming ${c.nome} ${c.rotulo(atualDe[c.id])} matches with the model's probabilities.`)}</p>${proximosPorRodada(pend, raiz)}<p class="nota"><a href="${raiz}${U.inicio(lg, c)}">${T(`Todas as previsões ${doC(c)}`, `All ${c.nome} predictions`)} →</a></p></section>`;
+    cp = atual;
+    return html;
+  }).join("");
+}
 function paginaInicial(g) {
   const { jogos, times, rodadas, temporadas } = g;
   const alt = ambos((l) => U.inicio(l)), raiz = raizDe(alt[lg]);
@@ -456,6 +468,7 @@ ${encerrada ? `<p class="destaque ok">${T(`${cp.nome === "Brasileirão" ? "O" : 
 <section><h2>${T("Próximos jogos", "Upcoming matches")}</h2>${pend.length ? proximosPorRodada(pend, raiz)
     : `<div class="empty">${jogos.length ? T("Nenhuma previsão aberta no momento. As próximas aparecem aqui antes de cada rodada.", "No open predictions right now. New ones appear here before each round.")
       : T(`As previsões ${doC()} começam a aparecer aqui em breve, rodada a rodada.`, `${cp.nome} predictions will start appearing here soon, round by round.`)}</div>`}</section>
+${pend.length ? "" : outrosCampeonatos(raiz)}
 ${rodadasAtual.length ? `<section><h2>${T("Rodadas", "Rounds")} ${esc(cp.rotulo(atual))}</h2>${gradeRodadas(rodadasAtual, raiz)}</section>` : ""}
 ${jogos.length ? `<section><h2>${encerrada ? T(`Desempenho em ${esc(cp.rotulo(atual))}`, `Track record in ${esc(cp.rotulo(atual))}`) : T("Desempenho até aqui", "Track record so far")}</h2>${blocoDesempenho(d)}
 <p class="muted nota">${T("Com poucos jogos, esses números oscilam muito. ", "With few matches, these numbers swing a lot. ")}${T(cp.teste[0], cp.teste[1])}${temBalanco ? ` <a href="${raiz}${U.temporada(atual)}">${T(`Balanço completo de ${esc(cp.rotulo(atual))}`, `Full ${esc(cp.rotulo(atual))} season review`)} →</a>` : ""}</p></section>` : ""}
