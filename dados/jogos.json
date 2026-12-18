@@ -12013,7 +12013,182 @@
    "jf": 15,
    "registradoEm": "2026-12-17T13:42:47.455Z",
    "atualizadoEm": "2026-12-17T13:42:47.455Z"
+  },
+  {
+   "id": "jmxt3qwry",
+   "data": "2026-12-21",
+   "liga": "Premier League",
+   "casa": "Chelsea",
+   "fora": "Aston Villa",
+   "gc": null,
+   "gf": null,
+   "xgc": 2.19,
+   "xgf": 2.03,
+   "p1": 0.427,
+   "px": 0.2072,
+   "p2": 0.3658,
+   "o25": 0.7918,
+   "bts": 0.7742,
+   "hora": "20:00",
+   "rodada": 16,
+   "ctx": {
+    "tc": {
+     "pos": 8,
+     "pts": 23,
+     "j": 15
+    },
+    "tf": {
+     "pos": 9,
+     "pts": 22,
+     "j": 15
+    },
+    "ref": {
+     "lider": 34,
+     "g4": 26,
+     "g6": 24,
+     "z4": 13,
+     "n": 20,
+     "p18": 12
+    },
+    "h2h": [
+     {
+      "d": "2026-03-04",
+      "c": "Aston Villa",
+      "f": "Chelsea",
+      "gc": 1,
+      "gf": 4
+     },
+     {
+      "d": "2025-12-27",
+      "c": "Chelsea",
+      "f": "Aston Villa",
+      "gc": 1,
+      "gf": 2
+     },
+     {
+      "d": "2025-02-22",
+      "c": "Aston Villa",
+      "f": "Chelsea",
+      "gc": 2,
+      "gf": 1
+     },
+     {
+      "d": "2024-12-01",
+      "c": "Chelsea",
+      "f": "Aston Villa",
+      "gc": 3,
+      "gf": 0
+     },
+     {
+      "d": "2024-04-27",
+      "c": "Aston Villa",
+      "f": "Chelsea",
+      "gc": 2,
+      "gf": 2
+     }
+    ],
+    "uc": [
+     {
+      "d": "2026-12-12",
+      "adv": "Manchester City",
+      "m": "f",
+      "gp": 3,
+      "gs": 3,
+      "r": "E"
+     },
+     {
+      "d": "2026-12-05",
+      "adv": "Liverpool",
+      "m": "c",
+      "gp": 3,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-12-02",
+      "adv": "Crystal Palace",
+      "m": "c",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-27",
+      "adv": "Nottingham Forest",
+      "m": "f",
+      "gp": 2,
+      "gs": 3,
+      "r": "D"
+     },
+     {
+      "d": "2026-11-21",
+      "adv": "Leeds Utd",
+      "m": "c",
+      "gp": 1,
+      "gs": 4,
+      "r": "D"
+     }
+    ],
+    "uf": [
+     {
+      "d": "2026-12-13",
+      "adv": "Coventry City",
+      "m": "f",
+      "gp": 6,
+      "gs": 0,
+      "r": "V"
+     },
+     {
+      "d": "2026-12-08",
+      "adv": "Paris SG",
+      "m": "c",
+      "gp": 1,
+      "gs": 1,
+      "r": "E"
+     },
+     {
+      "d": "2026-12-05",
+      "adv": "Crystal Palace",
+      "m": "c",
+      "gp": 3,
+      "gs": 3,
+      "r": "E"
+     },
+     {
+      "d": "2026-12-02",
+      "adv": "Everton",
+      "m": "c",
+      "gp": 2,
+      "gs": 1,
+      "r": "V"
+     },
+     {
+      "d": "2026-11-28",
+      "adv": "Ipswich Town",
+      "m": "f",
+      "gp": 2,
+      "gs": 2,
+      "r": "E"
+     }
+    ],
+    "cc": [
+     5,
+     1,
+     2
+    ],
+    "cf": [
+     3,
+     3,
+     1
+    ]
+   },
+   "estadio": "Stamford Bridge",
+   "cidade": "London",
+   "jc": 15,
+   "jf": 15,
+   "registradoEm": "2026-12-18T14:47:20.686Z",
+   "atualizadoEm": "2026-12-18T14:47:20.686Z"
   }
  ],
- "atualizado": "2026-12-17"
+ "atualizado": "2026-12-18"
 }
