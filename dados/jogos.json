@@ -10445,8 +10445,8 @@
    "liga": "Premier League",
    "casa": "Brentford",
    "fora": "Newcastle Utd",
-   "gc": null,
-   "gf": null,
+   "gc": 1,
+   "gf": 4,
    "xgc": 1.76,
    "xgf": 0.95,
    "p1": 0.5583,
@@ -10612,7 +10612,7 @@
    "jc": 15,
    "jf": 15,
    "registradoEm": "2026-12-16T13:23:49.446Z",
-   "atualizadoEm": "2026-12-16T13:23:49.446Z"
+   "atualizadoEm": "2026-12-21T18:07:33.362Z"
   },
   {
    "id": "jmxq5w165",
@@ -10620,8 +10620,8 @@
    "liga": "Premier League",
    "casa": "Bournemouth",
    "fora": "Coventry City",
-   "gc": null,
-   "gf": null,
+   "gc": 1,
+   "gf": 1,
    "xgc": 1.94,
    "xgf": 0.83,
    "p1": 0.6297,
@@ -10787,7 +10787,7 @@
    "jc": 15,
    "jf": 15,
    "registradoEm": "2026-12-16T13:24:00.365Z",
-   "atualizadoEm": "2026-12-16T13:24:00.365Z"
+   "atualizadoEm": "2026-12-21T18:07:42.220Z"
   },
   {
    "id": "jmxq5w8sd",
@@ -10795,8 +10795,8 @@
    "liga": "Premier League",
    "casa": "Leeds Utd",
    "fora": "Fulham",
-   "gc": null,
-   "gf": null,
+   "gc": 3,
+   "gf": 0,
    "xgc": 1.35,
    "xgf": 0.68,
    "p1": 0.5225,
@@ -10962,7 +10962,7 @@
    "jc": 15,
    "jf": 15,
    "registradoEm": "2026-12-16T13:24:10.237Z",
-   "atualizadoEm": "2026-12-16T13:24:10.237Z"
+   "atualizadoEm": "2026-12-21T18:07:53.409Z"
   },
   {
    "id": "jmxq5whxx",
@@ -10970,8 +10970,8 @@
    "liga": "Premier League",
    "casa": "Manchester City",
    "fora": "Hull City",
-   "gc": null,
-   "gf": null,
+   "gc": 2,
+   "gf": 1,
    "xgc": 1.57,
    "xgf": 1.28,
    "p1": 0.4351,
@@ -11137,7 +11137,7 @@
    "jc": 15,
    "jf": 15,
    "registradoEm": "2026-12-16T13:24:22.101Z",
-   "atualizadoEm": "2026-12-16T13:24:22.101Z"
+   "atualizadoEm": "2026-12-21T18:08:08.083Z"
   },
   {
    "id": "jmxq5wq31",
@@ -11145,8 +11145,8 @@
    "liga": "Premier League",
    "casa": "Liverpool",
    "fora": "Tottenham",
-   "gc": null,
-   "gf": null,
+   "gc": 2,
+   "gf": 1,
    "xgc": 1.15,
    "xgf": 0.78,
    "p1": 0.4368,
@@ -11312,7 +11312,7 @@
    "jc": 15,
    "jf": 15,
    "registradoEm": "2026-12-16T13:24:32.653Z",
-   "atualizadoEm": "2026-12-16T13:24:32.653Z"
+   "atualizadoEm": "2026-12-21T18:08:19.923Z"
   },
   {
    "id": "jmxrlz5ah",
@@ -11320,8 +11320,8 @@
    "liga": "Premier League",
    "casa": "Brighton",
    "fora": "Ipswich Town",
-   "gc": null,
-   "gf": null,
+   "gc": 4,
+   "gf": 0,
    "xgc": 2.7,
    "xgf": 0.74,
    "p1": 0.7841,
@@ -11487,7 +11487,7 @@
    "jc": 15,
    "jf": 15,
    "registradoEm": "2026-12-17T13:42:05.705Z",
-   "atualizadoEm": "2026-12-17T13:42:05.705Z"
+   "atualizadoEm": "2026-12-21T18:08:33.728Z"
   },
   {
    "id": "jmxrlzhlr",
@@ -11495,8 +11495,8 @@
    "liga": "Premier League",
    "casa": "Nottingham Forest",
    "fora": "Everton",
-   "gc": null,
-   "gf": null,
+   "gc": 2,
+   "gf": 1,
    "xgc": 1.2,
    "xgf": 0.9,
    "p1": 0.4214,
@@ -11662,7 +11662,7 @@
    "jc": 15,
    "jf": 15,
    "registradoEm": "2026-12-17T13:42:21.663Z",
-   "atualizadoEm": "2026-12-17T13:42:21.663Z"
+   "atualizadoEm": "2026-12-21T18:08:46.729Z"
   },
   {
    "id": "jmxrlzqo7",
@@ -11670,8 +11670,8 @@
    "liga": "Premier League",
    "casa": "Sunderland",
    "fora": "Crystal Palace",
-   "gc": null,
-   "gf": null,
+   "gc": 2,
+   "gf": 2,
    "xgc": 1.45,
    "xgf": 1.2,
    "p1": 0.4224,
@@ -11837,7 +11837,7 @@
    "jc": 15,
    "jf": 15,
    "registradoEm": "2026-12-17T13:42:33.415Z",
-   "atualizadoEm": "2026-12-17T13:42:33.415Z"
+   "atualizadoEm": "2026-12-21T18:08:57.786Z"
   },
   {
    "id": "jmxrm01i7",
@@ -11845,8 +11845,8 @@
    "liga": "Premier League",
    "casa": "Arsenal",
    "fora": "Manchester Utd",
-   "gc": null,
-   "gf": null,
+   "gc": 3,
+   "gf": 2,
    "xgc": 2.41,
    "xgf": 0.75,
    "p1": 0.7389,
@@ -12012,7 +12012,7 @@
    "jc": 15,
    "jf": 15,
    "registradoEm": "2026-12-17T13:42:47.455Z",
-   "atualizadoEm": "2026-12-17T13:42:47.455Z"
+   "atualizadoEm": "2026-12-21T18:09:08.242Z"
   },
   {
    "id": "jmxt3qwry",
@@ -12190,5 +12190,5 @@
    "atualizadoEm": "2026-12-18T14:47:20.686Z"
   }
  ],
- "atualizado": "2026-12-18"
+ "atualizado": "2026-12-21"
 }
